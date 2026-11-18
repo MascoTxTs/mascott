@@ -72,3 +72,13 @@ After restarting the Astro development server, the feedback submission worked su
 
 - Verified live DeepSeek Flash response after owner updated API secret; deployed bounded anonymous twin backend.
 - Release includes Chinese/English real AI UI, 2-turn context, 300-character questions and 512-token outputs; server quotas remain 10/browser/day, 20/IP/day, 100/site/day and 1000/site/month.
+
+## 2026-11-18
+
+- Added bilingual project highlights for Xiangjian, Trace & Emergence Lab (in development), and the digital twin, with expandable descriptions.
+- Linked Xiangjian to the supplied live workbench; replaced the empty project placeholder. Teaching plugins are excluded from the showcase.
+
+## 2026-11-18 — Typography refinement
+
+- Aligned English and Chinese note titles and content headings with the homepage serif display style; switched note body copy to the shared system sans-serif stack.
+- Modestly increased homepage hero, introduction, and note preview text sizes, including mobile sizes. Preserved content, colors, and existing project cards.

@@ -1,4 +1,5 @@
 ---
+import ProjectHighlights from "../components/ProjectHighlights.astro";
 import { getCollection } from "astro:content";
 
 const base = import.meta.env.BASE_URL.endsWith("/")
@@ -194,6 +195,8 @@ notes.sort(
           <h3>Projects / Activity</h3>
         </div>
 
+        <ProjectHighlights />
+
         <div class="activity">
 
           <div class="activity-year">
@@ -247,42 +250,7 @@ notes.sort(
           </article>
 
 
-          <article class="activity-item placeholder">
 
-            <div class="activity-date">
-              <span>soon</span>
-            </div>
-
-            <div class="activity-line">
-              <span></span>
-            </div>
-
-            <div class="activity-body">
-
-              <div class="activity-top">
-
-                <div>
-                  <p class="activity-type">Project</p>
-
-                  <h4>
-                    Nothing here yet.
-                  </h4>
-                </div>
-
-                <div class="activity-icon muted">
-                  +
-                </div>
-
-              </div>
-
-              <p class="activity-description">
-                This section will gradually become a record
-                of things I actually build, investigate, and publish.
-              </p>
-
-            </div>
-
-          </article>
 
         </div>
 
@@ -596,7 +564,7 @@ notes.sort(
 
     color: #555;
 
-    font-size: 14px;
+    font-size: 15px;
 
     line-height: 1.8;
 
@@ -732,7 +700,7 @@ notes.sort(
 
     font-family: Georgia, "Times New Roman", serif;
 
-    font-size: clamp(32px, 4vw, 49px);
+    font-size: clamp(36px, 4.2vw, 54px);
 
     font-weight: 400;
 
@@ -752,7 +720,7 @@ notes.sort(
 
     font-family: Georgia, serif;
 
-    font-size: 16px;
+    font-size: 18px;
 
     line-height: 1.7;
 
@@ -800,7 +768,7 @@ notes.sort(
 
     font-family: Georgia, serif;
 
-    font-size: 21px;
+    font-size: 23px;
 
     font-weight: 400;
 
@@ -1068,7 +1036,7 @@ notes.sort(
 
     color: #666;
 
-    font-size: 14px;
+    font-size: 15px;
 
     line-height: 1.7;
 
@@ -1168,7 +1136,7 @@ notes.sort(
 .note-content h4 {
   margin: 0;
   font-family: Georgia, serif;
-  font-size: 17px;
+  font-size: 19px;
   font-weight: 400;
   line-height: 1.4;
   color: #06c;
@@ -1183,7 +1151,7 @@ notes.sort(
 .note-content p {
   margin: 6px 0 0;
   color: #888;
-  font-size: 12px;
+  font-size: 14px;
 }
 
 .note-arrow {
@@ -1348,13 +1316,13 @@ notes.sort(
 
     .intro h2 {
 
-      font-size: 34px;
+      font-size: 38px;
 
     }
 
     .intro-text {
 
-      font-size: 15px;
+      font-size: 17px;
 
     }
 
