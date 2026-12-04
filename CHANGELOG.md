@@ -2,10 +2,11 @@
 
 ## 2026-12-04
 
-### UI (lab visual layer, not yet deployed)
+### UI
 - Added shared `LabLayer` component: subtle grid background, monospace meta labels, crosshair section markers, scroll reveal, active-nav indicator and a coordinate readout.
 - Switched Chinese homepage headings to a sans-serif stack (Noto Sans SC / Source Han Sans SC / PingFang / YaHei).
 - Added Contact to sidebar navigation.
+- Redesigned `ProjectHighlights` from boxed cards into a hairline-ruled list matching the Research and Notes sections.
 
 ## 2026-10-04
 

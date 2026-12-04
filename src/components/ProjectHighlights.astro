@@ -1,24 +1,218 @@
 ---
 const { zh = false } = Astro.props;
 const base = import.meta.env.BASE_URL.replace(/\/?$/, "/");
-const projects = zh ? [
- {name:"箱见 · 食材识别工作台",kind:"团队项目 · 已有在线入口",description:"围绕智能烤箱的食材识别，参与数据收集、识别网页与模型接入、使用反馈和协作。",detail:"我参与的工作包括食材数据收集、网页识别流程调整和项目协作。项目成果属于团队；当前入口用于了解和体验食材识别工作台。",url:"https://bao333-prog.github.io/-/",action:"打开工作台"},
- {name:"Trace & Emergence Lab",kind:"个人项目 · 开发中",description:"探索证据整理与群体动态模拟，关注局部信息如何影响集体决策。",detail:"项目正在推进中。这里先保留项目概览，后续补充可公开的成果与访问入口。",url:null,action:""},
- {name:"Mascott · 个人数字分身",kind:"个人作品 · 已上线",description:"基于本人审核的公开资料进行对话，结合表达规则、有限上下文和服务端用量控制。",detail:"使用 DeepSeek API 与 Supabase 服务端函数；资料先审核再使用。可以通过独立页面了解我的公开兴趣和项目。",url:base+"zh/twin/",action:"进入数字分身"}
-] : [
- {name:"Xiangjian · Food Recognition",kind:"TEAM PROJECT · ONLINE",description:"Contributing to data collection, model integration, interface improvements and collaboration for a smart-oven food recognition project.",detail:"My contributions include collecting food images, refining the recognition workflow and project collaboration. The project is a team effort.",url:"https://bao333-prog.github.io/-/",action:"Open workbench"},
- {name:"Trace & Emergence Lab",kind:"PERSONAL PROJECT · IN DEVELOPMENT",description:"Exploring evidence organization and social dynamics simulation, with a focus on how local information shapes collective decisions.",detail:"Work is in progress. Public results and an access link will be added when available.",url:null,action:""},
- {name:"Mascott · Digital Twin",kind:"PERSONAL PROJECT · ONLINE",description:"A conversational twin using owner-approved public information, style guidance, bounded context and server-side quotas.",detail:"Built with the DeepSeek API and Supabase Edge Functions. A separate page introduces my public interests and projects.",url:base+"twin/",action:"Meet the twin"}
-];
+const projects = zh
+  ? [
+      {
+        name: "箱见 · 食材识别工作台",
+        kind: "团队项目 · 已有在线入口",
+        description:
+          "围绕智能烤箱的食材识别，参与数据收集、识别网页与模型接入、使用反馈和协作。",
+        detail:
+          "我参与的工作包括食材数据收集、网页识别流程调整和项目协作。项目成果属于团队；当前入口用于了解和体验食材识别工作台。",
+        url: "https://bao333-prog.github.io/-/",
+        action: "打开工作台",
+      },
+      {
+        name: "Trace & Emergence Lab",
+        kind: "个人项目 · 开发中",
+        description:
+          "探索证据整理与群体动态模拟，关注局部信息如何影响集体决策。",
+        detail:
+          "项目正在推进中。这里先保留项目概览，后续补充可公开的成果与访问入口。",
+        url: null,
+        action: "",
+      },
+      {
+        name: "Mascott · 个人数字分身",
+        kind: "个人作品 · 已上线",
+        description:
+          "基于本人审核的公开资料进行对话，结合表达规则、有限上下文和服务端用量控制。",
+        detail:
+          "使用 DeepSeek API 与 Supabase 服务端函数；资料先审核再使用。可以通过独立页面了解我的公开兴趣和项目。",
+        url: base + "zh/twin/",
+        action: "进入数字分身",
+      },
+    ]
+  : [
+      {
+        name: "Xiangjian · Food Recognition",
+        kind: "TEAM PROJECT · ONLINE",
+        description:
+          "Contributing to data collection, model integration, interface improvements and collaboration for a smart-oven food recognition project.",
+        detail:
+          "My contributions include collecting food images, refining the recognition workflow and project collaboration. The project is a team effort.",
+        url: "https://bao333-prog.github.io/-/",
+        action: "Open workbench",
+      },
+      {
+        name: "Trace & Emergence Lab",
+        kind: "PERSONAL PROJECT · IN DEVELOPMENT",
+        description:
+          "Exploring evidence organization and social dynamics simulation, with a focus on how local information shapes collective decisions.",
+        detail:
+          "Work is in progress. Public results and an access link will be added when available.",
+        url: null,
+        action: "",
+      },
+      {
+        name: "Mascott · Digital Twin",
+        kind: "PERSONAL PROJECT · ONLINE",
+        description:
+          "A conversational twin using owner-approved public information, style guidance, bounded context and server-side quotas.",
+        detail:
+          "Built with the DeepSeek API and Supabase Edge Functions. A separate page introduces my public interests and projects.",
+        url: base + "twin/",
+        action: "Meet the twin",
+      },
+    ];
 ---
+
 <div class="project-highlights">
- {projects.map((p,i)=><article class="project-highlight">
-  <p class="project-kind"><span>0{i+1}</span> {p.kind}</p>
-  <h4>{p.name}</h4><p class="project-description">{p.description}</p>
-  <details><summary>{zh ? "展开项目说明" : "Project details"}</summary><p>{p.detail}</p></details>
-  {p.url && <a class="project-open" href={p.url}>{p.action} ↗</a>}
- </article>)}
+  {
+    projects.map((p, i) => (
+      <article class="project-highlight">
+        <div class="project-index">0{i + 1}</div>
+
+        <div class="project-body">
+          <p class="project-kind">{p.kind}</p>
+          <h4>{p.name}</h4>
+          <p class="project-description">{p.description}</p>
+
+          <details class="project-details">
+            <summary>{zh ? "展开项目说明" : "Project details"}</summary>
+            <p>{p.detail}</p>
+          </details>
+
+          {p.url && (
+            <div class="project-actions">
+              <a class="project-open" href={p.url}>
+                {p.action} ↗
+              </a>
+            </div>
+          )}
+        </div>
+      </article>
+    ))
+  }
 </div>
+
 <style>
-.project-highlights{display:grid;gap:18px;margin-bottom:38px}.project-highlight{padding:24px;border:1px solid #d2d2cf;background:rgba(255,255,255,.35)}.project-kind{font-size:11px;letter-spacing:.06em;color:#555;margin:0 0 12px}.project-kind span{color:#315e8c;margin-right:14px}h4{font-size:23px;font-weight:500;margin:0 0 12px;line-height:1.4}.project-description,details p{font-size:14px;line-height:1.8;color:#555;max-width:680px}details{margin-top:16px;font-size:13px}summary{cursor:pointer;color:#315e8c;width:fit-content}details[open]{padding-bottom:8px}.project-open{display:inline-block;margin-top:18px;color:#315e8c;font-size:13px;text-underline-offset:4px}a:focus-visible,summary:focus-visible{outline:2px solid #315e8c;outline-offset:5px}.project-highlight:focus-within{border-color:#315e8c}@media(max-width:600px){.project-highlight{padding:18px}h4{font-size:21px}}
+  .project-highlights {
+    border-top: 1px solid #d6d6d2;
+    margin-bottom: 42px;
+  }
+
+  .project-highlight {
+    display: grid;
+    grid-template-columns: 38px 1fr;
+    gap: 12px;
+    align-items: start;
+    padding: 22px 8px;
+    border-bottom: 1px solid #d6d6d2;
+    transition:
+      background-color 180ms ease,
+      padding-left 180ms ease;
+  }
+
+  .project-highlight:hover {
+    background-color: rgba(49, 94, 140, 0.05);
+    padding-left: 14px;
+  }
+
+  .project-index {
+    padding-top: 2px;
+    color: #315e8c;
+    font-family: "JetBrains Mono", "SFMono-Regular", ui-monospace, Consolas, monospace;
+    font-size: 12px;
+  }
+
+  .project-body {
+    min-width: 0;
+  }
+
+  .project-kind {
+    margin: 0 0 6px;
+    color: #777;
+    font-size: 11px;
+    letter-spacing: 0.06em;
+  }
+
+  h4 {
+    margin: 0;
+    font-family: Georgia, serif;
+    font-size: 20px;
+    font-weight: 400;
+    line-height: 1.35;
+    color: #171717;
+  }
+
+  .project-description {
+    margin: 7px 0 0;
+    max-width: 620px;
+    color: #666;
+    font-size: 14px;
+    line-height: 1.7;
+  }
+
+  .project-details {
+    margin-top: 12px;
+    font-size: 13px;
+  }
+
+  .project-details summary {
+    cursor: pointer;
+    color: #315e8c;
+    width: fit-content;
+    user-select: none;
+  }
+
+  .project-details p {
+    margin: 10px 0 0;
+    padding-left: 12px;
+    border-left: 2px solid #315e8c;
+    max-width: 600px;
+    color: #555;
+    font-size: 13.5px;
+    line-height: 1.75;
+  }
+
+  .project-actions {
+    margin-top: 12px;
+  }
+
+  .project-open {
+    display: inline-block;
+    color: #315e8c;
+    font-size: 13px;
+    text-decoration: underline;
+    text-decoration-thickness: 1px;
+    text-underline-offset: 4px;
+  }
+
+  .project-open:hover {
+    color: #1f4163;
+  }
+
+  a:focus-visible,
+  summary:focus-visible {
+    outline: 2px solid #315e8c;
+    outline-offset: 4px;
+  }
+
+  @media (max-width: 600px) {
+    .project-highlight {
+      grid-template-columns: 28px 1fr;
+      gap: 10px;
+      padding: 18px 4px;
+    }
+
+    .project-highlight:hover {
+      padding-left: 8px;
+    }
+
+    h4 {
+      font-size: 18px;
+    }
+  }
 </style>
