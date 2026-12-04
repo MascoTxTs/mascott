@@ -99,32 +99,32 @@ const projects = zh
 
 <style>
   .project-highlights {
-    border-top: 1px solid #d6d6d2;
-    margin-bottom: 42px;
+    border-top: 1px solid var(--line, #dcdcd7);
+    margin-bottom: 40px;
   }
 
   .project-highlight {
     display: grid;
-    grid-template-columns: 38px 1fr;
+    grid-template-columns: 44px 1fr;
     gap: 12px;
     align-items: start;
     padding: 22px 8px;
-    border-bottom: 1px solid #d6d6d2;
+    border-bottom: 1px solid var(--line, #dcdcd7);
     transition:
       background-color 180ms ease,
-      padding-left 180ms ease;
+      padding-left 180ms cubic-bezier(0.22, 1, 0.36, 1);
   }
 
   .project-highlight:hover {
-    background-color: rgba(49, 94, 140, 0.05);
+    background-color: var(--surface-hover, rgba(44, 82, 122, 0.045));
     padding-left: 14px;
   }
 
   .project-index {
     padding-top: 2px;
-    color: #315e8c;
-    font-family: "JetBrains Mono", "SFMono-Regular", ui-monospace, Consolas, monospace;
-    font-size: 12px;
+    color: var(--accent, #2c527a);
+    font-family: var(--font-mono, ui-monospace, Consolas, monospace);
+    font-size: 11.5px;
   }
 
   .project-body {
@@ -133,26 +133,33 @@ const projects = zh
 
   .project-kind {
     margin: 0 0 6px;
-    color: #777;
+    color: var(--ink-muted, #82827c);
+    font-family: var(--font-mono, ui-monospace, Consolas, monospace);
     font-size: 11px;
     letter-spacing: 0.06em;
   }
 
   h4 {
     margin: 0;
-    font-family: Georgia, serif;
-    font-size: 20px;
+    font-family: var(--font-serif, Georgia, serif);
+    font-size: 19px;
     font-weight: 400;
-    line-height: 1.35;
-    color: #171717;
+    line-height: 1.4;
+    color: var(--ink, #161614);
+  }
+
+  :global(html[lang="zh-CN"]) h4 {
+    font-family: var(--font-sans, sans-serif);
+    font-weight: 500;
+    font-size: 18px;
   }
 
   .project-description {
     margin: 7px 0 0;
-    max-width: 620px;
-    color: #666;
-    font-size: 14px;
-    line-height: 1.7;
+    max-width: 60ch;
+    color: var(--ink-secondary, #52524e);
+    font-size: 14.5px;
+    line-height: 1.8;
   }
 
   .project-details {
@@ -162,7 +169,7 @@ const projects = zh
 
   .project-details summary {
     cursor: pointer;
-    color: #315e8c;
+    color: var(--accent, #2c527a);
     width: fit-content;
     user-select: none;
   }
@@ -170,11 +177,11 @@ const projects = zh
   .project-details p {
     margin: 10px 0 0;
     padding-left: 12px;
-    border-left: 2px solid #315e8c;
-    max-width: 600px;
-    color: #555;
+    border-left: 2px solid var(--accent, #2c527a);
+    max-width: 58ch;
+    color: var(--ink-secondary, #52524e);
     font-size: 13.5px;
-    line-height: 1.75;
+    line-height: 1.8;
   }
 
   .project-actions {
@@ -183,36 +190,28 @@ const projects = zh
 
   .project-open {
     display: inline-block;
-    color: #315e8c;
+    color: var(--accent, #2c527a);
     font-size: 13px;
     text-decoration: underline;
+    text-decoration-color: rgba(44, 82, 122, 0.35);
     text-decoration-thickness: 1px;
     text-underline-offset: 4px;
   }
 
   .project-open:hover {
-    color: #1f4163;
-  }
-
-  a:focus-visible,
-  summary:focus-visible {
-    outline: 2px solid #315e8c;
-    outline-offset: 4px;
+    color: var(--accent-hover, #1e3b5a);
+    text-decoration-color: var(--accent-hover, #1e3b5a);
   }
 
   @media (max-width: 600px) {
     .project-highlight {
-      grid-template-columns: 28px 1fr;
+      grid-template-columns: 32px 1fr;
       gap: 10px;
       padding: 18px 4px;
     }
 
     .project-highlight:hover {
       padding-left: 8px;
-    }
-
-    h4 {
-      font-size: 18px;
     }
   }
 </style>

@@ -7,6 +7,8 @@
 - Switched Chinese homepage headings to a sans-serif stack (Noto Sans SC / Source Han Sans SC / PingFang / YaHei).
 - Added Contact to sidebar navigation.
 - Redesigned `ProjectHighlights` from boxed cards into a hairline-ruled list matching the Research and Notes sections.
+- Unified design tokens (`src/styles/theme.css`) and added shared `SubpageHeader` across Notes, Note detail, Feedback, and Digital Twin pages (EN & ZH).
+- Refined Chinese typography scale, weight, line-height, and color hierarchy; replaced harsh `#06c` links with unified `#2c527a` accent and aligned vertical rhythm across homepage sections.
 
 ## 2026-10-04
 

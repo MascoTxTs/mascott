@@ -1,4 +1,7 @@
 ---
+import "../../styles/theme.css";
+import SubpageHeader from "../../components/SubpageHeader.astro";
+
 const base = import.meta.env.BASE_URL.endsWith("/")
   ? import.meta.env.BASE_URL
   : import.meta.env.BASE_URL + "/";
@@ -12,65 +15,55 @@ const title = "反馈 — Mascott";
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width" />
     <title>{title}</title>
-
     <meta
       name="description"
       content="为 Mascott 的个人研究档案提供反馈。"
     />
-
     <link rel="icon" type="image/svg+xml" href={`${base}cat.svg`} />
   </head>
 
   <body>
-    <main class="feedback-page">
+    <main class="subpage-wrap">
+      <SubpageHeader
+        zh
+        backHref={`${base}zh/`}
+        backLabel="首页"
+        zhHref={`${base}zh/feedback/`}
+        enHref={`${base}feedback/`}
+      />
 
       <!-- Feedback form state -->
       <section id="feedback-form-section">
-
-        <a class="back" href={`${base}zh/`}>
-          ← 返回首页
-        </a>
-
-        <header>
-          <p class="eyebrow">反馈</p>
-
-          <h1>
-            有什么可以改进？
-          </h1>
-
-          <p class="intro">
-            这个网站会持续记录我的大学四年。
-            如果你发现不清楚的内容、失效的功能，或有其他建议，
-            欢迎告诉我。
+        <header class="subpage-header">
+          <p class="subpage-eyebrow">FEEDBACK / 反馈</p>
+          <h1 class="subpage-title">有什么可以改进？</h1>
+          <p class="subpage-lead">
+            这个网站会持续记录我的大学四年。如果你发现不清楚的内容、失效的功能，或有其他建议，欢迎告诉我。
           </p>
         </header>
 
-        <form id="feedback-form">
+        <form id="feedback-form" class="fb-form">
+          <div class="fb-row">
+            <label class="fb-field">
+              <span class="fb-label">昵称</span>
+              <input type="text" name="nickname" placeholder="选填" />
+            </label>
 
-          <label>
-            昵称
-            <input
-              type="text"
-              name="nickname"
-              placeholder="选填"
-            />
-          </label>
+            <label class="fb-field">
+              <span class="fb-label">页面或板块</span>
+              <select name="section">
+                <option value="">请选择</option>
+                <option value="home">首页</option>
+                <option value="research">研究</option>
+                <option value="projects">项目</option>
+                <option value="notes">笔记</option>
+                <option value="other">其他</option>
+              </select>
+            </label>
+          </div>
 
-          <label>
-            页面或板块
-            <select name="section">
-              <option value="">请选择</option>
-              <option value="home">首页</option>
-              <option value="research">研究</option>
-              <option value="projects">项目</option>
-              <option value="notes">笔记</option>
-              <option value="other">其他</option>
-            </select>
-          </label>
-
-          
-          <label>
-            设备 / 平台
+          <label class="fb-field">
+            <span class="fb-label">设备 / 平台</span>
             <select name="device">
               <option value="">请选择设备</option>
               <option value="Mac">Mac</option>
@@ -83,313 +76,253 @@ const title = "反馈 — Mascott";
             </select>
           </label>
 
-
-          <label>
-            反馈
+          <label class="fb-field">
+            <span class="fb-label-row">
+              <span class="fb-label">反馈内容</span>
+              <span id="message-counter" class="fb-counter">0 / 1000</span>
+            </span>
             <textarea
               name="message"
-              rows="7"
+              rows="6"
               maxlength="1000"
               placeholder="请描述具体位置、遇到的问题或你的建议。"
               required
             ></textarea>
-            <span id="message-counter">0 / 1000</span>
           </label>
 
-          <button type="submit" id="submit-button">
-            发送反馈
-          </button>
-
+          <div class="fb-actions">
+            <button type="submit" id="submit-button" class="fb-submit">
+              发送反馈 →
+            </button>
+            <p class="fb-note">你的意见会帮助我改进这个网站。</p>
+          </div>
         </form>
-
-        <p class="note">
-          你的意见会帮助我改进这个网站。
-        </p>
-
       </section>
-
 
       <!-- Success state -->
-      <section
-        id="feedback-success"
-        class="feedback-success"
-        hidden
-      >
-
-        <p class="eyebrow">反馈</p>
-
-        <div class="success-symbol">✓</div>
-
-        <h1>
-          已收到反馈。
-        </h1>
-
-        <p class="success-message">
-          谢谢你花时间帮助我改进网站。
-        </p>
+      <section id="feedback-success" class="fb-success" hidden>
+        <p class="subpage-eyebrow">FEEDBACK / 已收到</p>
+        <div class="success-symbol" aria-hidden="true">✓</div>
+        <h1 class="subpage-title">已收到反馈。</h1>
+        <p class="subpage-lead">谢谢你花时间帮助我改进网站。</p>
 
         <div class="success-actions">
-
-          <a href={`${base}zh/`} class="success-back">
-            ← 返回首页
-          </a>
-
-          <button
-            type="button"
-            id="write-again"
-            class="write-again"
-          >
+          <a href={`${base}zh/`} class="success-link">← 返回首页</a>
+          <button type="button" id="write-again" class="write-again">
             再写一条 →
           </button>
-
         </div>
-
       </section>
 
+      <footer class="subpage-footer">
+        <a href={`${base}zh/`}>← 返回首页</a>
+        <span>Mascott · 深圳</span>
+      </footer>
     </main>
   </body>
 </html>
 
-
 <style>
-  :global(*) {
-    box-sizing: border-box;
-  }
-
-  :global(body) {
-    margin: 0;
-    background: #f2f2f0;
-    color: #181818;
-    font-family: Arial, Helvetica, sans-serif;
-  }
-
-  .feedback-page {
-    width: min(720px, calc(100% - 3rem));
-    margin: 0 auto;
-    padding: 4rem 0 6rem;
-  }
-
-  .back {
-    color: #666;
-    text-decoration: none;
-    font-size: 0.9rem;
-  }
-
-  .back:hover {
-    color: #315E8C;
-  }
-
-  header {
-    margin-top: 6rem;
-    margin-bottom: 3rem;
-  }
-
-  .eyebrow {
-    margin: 0 0 1rem;
-    color: #315E8C;
-    font-size: 0.75rem;
-    letter-spacing: 0.12em;
-  }
-
-  h1 {
-    margin: 0;
-    font-family: Georgia, "Times New Roman", serif;
-    font-size: clamp(2rem, 5vw, 3.2rem);
-    font-weight: 400;
-    line-height: 1.15;
-  }
-
-  .intro {
-    max-width: 580px;
-    margin-top: 1.5rem;
-    color: #666;
-    line-height: 1.8;
-  }
-
-  form {
+  .fb-form {
     display: flex;
     flex-direction: column;
-    gap: 1.6rem;
+    gap: 24px;
+    padding-top: 36px;
   }
 
-  label {
+  .fb-row {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 20px;
+  }
+
+  .fb-field {
     display: flex;
     flex-direction: column;
-    gap: 0.55rem;
-    color: #333;
-    font-size: 0.9rem;
+    gap: 8px;
+  }
+
+  .fb-label-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: 12px;
+  }
+
+  .fb-label {
+    font-size: 13px;
+    font-weight: 500;
+    color: var(--ink-secondary);
+  }
+
+  .fb-counter {
+    font-family: var(--font-mono);
+    font-size: 11px;
+    color: var(--ink-muted);
   }
 
   input,
   select,
   textarea {
     width: 100%;
-    border: 1px solid #d2d2cf;
-    border-radius: 0;
-    background: #fafaf8;
-    padding: 0.85rem;
-    color: #181818;
-    font: inherit;
+    border: 1px solid var(--line-strong);
+    border-radius: var(--radius);
+    background: var(--surface);
+    padding: 12px 14px;
+    color: var(--ink);
+    font-family: var(--font-sans);
+    font-size: 14.5px;
+    line-height: 1.65;
+    transition: border-color 160ms ease, background-color 160ms ease;
   }
 
   textarea {
     resize: vertical;
+    min-height: 148px;
+  }
+
+  input::placeholder,
+  textarea::placeholder {
+    color: var(--ink-muted);
   }
 
   input:focus,
   select:focus,
   textarea:focus {
     outline: none;
-    border-color: #315E8C;
+    border-color: var(--accent);
+    background: #ffffff;
   }
 
-  button {
-    width: fit-content;
-    border: 1px solid #181818;
-    background: #181818;
-    color: white;
-    padding: 0.8rem 1.4rem;
+  .fb-actions {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    flex-wrap: wrap;
+    padding-top: 4px;
+  }
+
+  .fb-submit {
+    border: 1px solid var(--ink);
+    border-radius: var(--radius);
+    background: var(--ink);
+    color: #ffffff;
+    padding: 11px 22px;
     cursor: pointer;
-    font: inherit;
+    font-family: var(--font-sans);
+    font-size: 14px;
+    font-weight: 500;
+    transition: background-color 160ms ease, border-color 160ms ease;
   }
 
-  button:hover {
-    background: #315E8C;
-    border-color: #315E8C;
+  .fb-submit:hover {
+    background: var(--accent);
+    border-color: var(--accent);
   }
 
-  button:disabled {
+  .fb-submit:disabled {
     opacity: 0.6;
     cursor: wait;
   }
 
-  .note {
-    margin-top: 2rem;
-    color: #888;
-    font-size: 0.8rem;
+  .fb-note {
+    margin: 0;
+    color: var(--ink-muted);
+    font-size: 13px;
   }
 
-
   /* Success state */
-
-  .feedback-success {
-    padding-top: 8rem;
+  .fb-success {
+    padding: 64px 0 24px;
   }
 
   .success-symbol {
-    margin-top: 3rem;
-    margin-bottom: 1rem;
-    color: #315E8C;
-    font-size: 1.2rem;
-  }
-
-  .feedback-success h1 {
-    font-size: clamp(2rem, 5vw, 3.2rem);
-  }
-
-  .success-message {
-    max-width: 580px;
-    margin-top: 1.5rem;
-    color: #666;
-    line-height: 1.8;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 36px;
+    height: 36px;
+    margin: 12px 0 20px;
+    border: 1px solid var(--accent);
+    color: var(--accent);
+    font-family: var(--font-mono);
+    font-size: 15px;
+    background: var(--surface);
   }
 
   .success-actions {
     display: flex;
     align-items: center;
-    gap: 1.5rem;
-    margin-top: 2rem;
+    gap: 24px;
+    margin-top: 28px;
+    font-size: 14px;
   }
 
-  .success-back,
+  .success-link,
   .write-again {
-    color: #315E8C;
+    color: var(--accent);
     text-decoration: underline;
-    text-decoration-thickness: 1px;
-    text-underline-offset: 3px;
+    text-decoration-color: rgba(44, 82, 122, 0.35);
+    text-underline-offset: 4px;
   }
 
   .write-again {
     border: 0;
     background: none;
     padding: 0;
-    color: #315E8C;
     font: inherit;
     cursor: pointer;
   }
 
+  .success-link:hover,
   .write-again:hover {
-    border: 0;
-    background: none;
-    color: #181818;
+    color: var(--accent-hover);
+    text-decoration-color: var(--accent-hover);
   }
 
-
-  @media (max-width: 760px) {
-
-    .feedback-page {
-      width: min(100% - 2rem, 720px);
-      padding-top: 2rem;
+  @media (max-width: 680px) {
+    .fb-row {
+      grid-template-columns: 1fr;
+      gap: 20px;
     }
 
-    header {
-      margin-top: 4rem;
-    }
-
-    .feedback-success {
-      padding-top: 5rem;
-    }
-
-    .success-actions {
-      align-items: flex-start;
+    .fb-actions {
       flex-direction: column;
-      gap: 1rem;
+      align-items: flex-start;
+    }
+
+    .fb-success {
+      padding-top: 40px;
     }
   }
 </style>
 
-
 <script>
   import { supabase } from "../../lib/supabase";
 
-  const formSection = document.querySelector("#feedback-form-section");
-  const form = document.querySelector("#feedback-form");
-  const success = document.querySelector("#feedback-success");
-  const button = document.querySelector("#submit-button");
-  const writeAgain = document.querySelector("#write-again");
+  const formSection = document.querySelector("#feedback-form-section") as HTMLElement | null;
+  const form = document.querySelector("#feedback-form") as HTMLFormElement | null;
+  const success = document.querySelector("#feedback-success") as HTMLElement | null;
+  const button = document.querySelector("#submit-button") as HTMLButtonElement | null;
+  const writeAgain = document.querySelector("#write-again") as HTMLButtonElement | null;
+  const messageInput = document.querySelector('textarea[name="message"]') as HTMLTextAreaElement | null;
+  const messageCounter = document.querySelector("#message-counter");
 
-  const messageInput = document.querySelector(
-  'textarea[name="message"]'
-);
-const messageCounter = document.querySelector("#message-counter");
-
-messageInput?.addEventListener("input", () => {
-  if (messageCounter && messageInput) {
-    messageCounter.textContent =
-      `${messageInput.value.length} / 1000`;
-  }
-});
+  messageInput?.addEventListener("input", () => {
+    if (messageCounter && messageInput) {
+      messageCounter.textContent = `${messageInput.value.length} / 1000`;
+    }
+  });
 
   form?.addEventListener("submit", async (event) => {
     event.preventDefault();
 
     const formData = new FormData(form);
-
-    const nickname = String(
-      formData.get("nickname") || ""
-    ).trim();
-
-    const section = String(
-      formData.get("section") || ""
-    ).trim();
-
-    const device = String(
-      formData.get("device") || ""
-    ).trim();
-
-    const message = String(
-      formData.get("message") || ""
-    ).trim();
+    const nickname = String(formData.get("nickname") || "").trim();
+    const section = String(formData.get("section") || "").trim();
+    const device = String(formData.get("device") || "").trim();
+    const message = String(formData.get("message") || "").trim();
 
     if (!message) {
       return;
@@ -407,53 +340,39 @@ messageInput?.addEventListener("input", () => {
 
     const { error } = await supabase
       .from("feedback")
-      .insert([
-        {
-          nickname,
-          section,
-          device,
-          message,
-        },
-      ]);
+      .insert([{ nickname, section, device, message }]);
 
     if (error) {
       console.error(error);
 
       if (button) {
         button.disabled = false;
-        button.textContent = "发送反馈";
+        button.textContent = "发送反馈 →";
       }
 
       alert("发送失败，请稍后重试。你填写的内容已保留。");
       return;
     }
 
-    // Hide the entire form.
     if (formSection) {
       formSection.hidden = true;
     }
 
-    // Show the success state.
     if (success) {
       success.hidden = false;
     }
   });
 
-
-  // Write another feedback.
   writeAgain?.addEventListener("click", () => {
-
     form?.reset();
 
     if (messageCounter) {
-
       messageCounter.textContent = "0 / 1000";
-
-    } 
+    }
 
     if (button) {
       button.disabled = false;
-      button.textContent = "发送反馈";
+      button.textContent = "发送反馈 →";
     }
 
     if (success) {
@@ -464,9 +383,6 @@ messageInput?.addEventListener("input", () => {
       formSection.hidden = false;
     }
 
-    window.scrollTo({
-      top: 0,
-      behavior: "smooth",
-    });
+    window.scrollTo({ top: 0, behavior: "smooth" });
   });
 </script>

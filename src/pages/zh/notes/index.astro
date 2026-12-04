@@ -1,15 +1,14 @@
 ---
 import { getCollection } from "astro:content";
+import "../../../styles/theme.css";
+import SubpageHeader from "../../../components/SubpageHeader.astro";
 
 const base = import.meta.env.BASE_URL.endsWith("/")
   ? import.meta.env.BASE_URL
   : import.meta.env.BASE_URL + "/";
 
 const notes = await getCollection("notesZh");
-
-notes.sort(
-  (a, b) => b.data.date.valueOf() - a.data.date.valueOf()
-);
+notes.sort((a, b) => b.data.date.valueOf() - a.data.date.valueOf());
 ---
 
 <!doctype html>
@@ -18,141 +17,152 @@ notes.sort(
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width" />
     <title>笔记 — Mascott</title>
-
     <link rel="icon" type="image/svg+xml" href={`${base}cat.svg`} />
   </head>
 
   <body>
-    <main class="notes-page">
-      <a href={`${base}zh/`}>← 返回首页</a>
+    <main class="subpage-wrap">
+      <SubpageHeader
+        zh
+        backHref={`${base}zh/`}
+        backLabel="首页"
+        zhHref={`${base}zh/notes/`}
+        enHref={`${base}notes/`}
+      />
 
-      <header>
-        <p>笔记</p>
-        <h1>值得记录的事。</h1>
-        <p>
+      <header class="subpage-header">
+        <p class="subpage-eyebrow">NOTES / 笔记</p>
+        <h1 class="subpage-title">值得记录的事。</h1>
+        <p class="subpage-lead">
           记录想法、问题，以及一路学到的东西。
         </p>
       </header>
 
-      <section>
+      <section class="notes-list" aria-label="笔记列表">
         {
           notes.map((note) => (
-            <article>
-              <time>
+            <a class="note-row" href={`${base}zh/notes/${note.id}/`}>
+              <time class="note-date">
                 {note.data.date.toLocaleDateString("zh-CN", {
                   year: "numeric",
-                  month: "short",
-                  day: "numeric",
+                  month: "2-digit",
+                  day: "2-digit",
                 })}
               </time>
 
-              <h2>
-                <a href={`${base}zh/notes/${note.id}/`}>
-                  {note.data.title}
-                </a>
-              </h2>
-
-              <p>{note.data.description}</p>
-
-              <div>
-                {note.data.tags.map((tag) => (
-                  <span>#{tag}</span>
-                ))}
+              <div class="note-body">
+                <h2>{note.data.title}</h2>
+                <p>{note.data.description}</p>
+                {note.data.tags.length > 0 && (
+                  <div class="note-tags">
+                    {note.data.tags.map((tag) => (
+                      <span>#{tag}</span>
+                    ))}
+                  </div>
+                )}
               </div>
-            </article>
+
+              <span class="note-arrow" aria-hidden="true">↗</span>
+            </a>
           ))
         }
       </section>
+
+      <footer class="subpage-footer">
+        <a href={`${base}zh/`}>← 返回首页</a>
+        <span>Mascott · 深圳</span>
+      </footer>
     </main>
   </body>
 </html>
 
 <style>
-  body {
-    margin: 0;
-    background: #f3f3f1;
-    color: #171717;
-    font-family:
-      Inter,
-      -apple-system,
-      BlinkMacSystemFont,
-      "Segoe UI",
-      sans-serif;
+  .notes-list {
+    margin-top: 8px;
   }
 
-  .notes-page {
-    width: min(900px, calc(100% - 48px));
-    margin: 0 auto;
-    padding: 64px 0 100px;
-  }
-
-  a {
-    color: inherit;
+  .note-row {
+    display: grid;
+    grid-template-columns: 96px 1fr 24px;
+    gap: 16px;
+    align-items: start;
+    padding: 26px 10px;
+    border-bottom: 1px solid var(--line);
     text-decoration: none;
+    transition: background-color 180ms ease, padding-left 180ms var(--ease);
   }
 
-  a:hover {
-    text-decoration: underline;
+  .note-row:hover {
+    background-color: var(--surface-hover);
+    padding-left: 16px;
   }
 
-  header {
-    margin: 90px 0 70px;
+  .note-date {
+    padding-top: 4px;
+    font-family: var(--font-mono);
+    font-size: 11.5px;
+    color: var(--ink-muted);
   }
 
-  header p:first-child {
-    font-size: 12px;
-    letter-spacing: 0.16em;
+  .note-body {
+    min-width: 0;
   }
 
-  h1 {
-    font-size: clamp(36px, 5vw, 56px);
-    line-height: 1.05;
-    margin: 20px 0;
-  }
-
-  header p:last-child {
-    color: #666;
-    font-family: Georgia, serif;
-    font-size: 18px;
-  }
-
-  article {
-    border-top: 1px solid #d2d2cf;
-    padding: 28px 0 32px;
-  }
-
-  time {
-    font-size: 12px;
-    color: #777;
-  }
-
-  h2 {
-    font-size: 24px;
+  .note-body h2 {
+    margin: 0;
+    font-family: var(--font-sans);
+    font-size: 19px;
     font-weight: 500;
-    margin: 10px 0;
+    line-height: 1.45;
+    color: var(--ink);
+    transition: color 160ms ease;
   }
 
-  article p {
-    color: #666;
-    font-size: 14px;
-    line-height: 1.7;
-    max-width: 650px;
+  .note-row:hover .note-body h2 {
+    color: var(--accent);
   }
 
-  article span {
-    margin-right: 12px;
-    font-size: 12px;
-    color: #315e8c;
+  .note-body p {
+    margin: 8px 0 0;
+    max-width: 58ch;
+    color: var(--ink-secondary);
+    font-size: 14.5px;
+    line-height: 1.85;
   }
 
-  @media (max-width: 760px) {
-    .notes-page {
-      width: min(100% - 32px, 900px);
-      padding-top: 32px;
+  .note-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-top: 12px;
+    font-family: var(--font-mono);
+    font-size: 11px;
+    color: var(--accent);
+  }
+
+  .note-arrow {
+    padding-top: 3px;
+    text-align: right;
+    font-family: var(--font-mono);
+    font-size: 13px;
+    color: var(--ink-muted);
+    transition: color 160ms ease;
+  }
+
+  .note-row:hover .note-arrow {
+    color: var(--accent);
+  }
+
+  @media (max-width: 680px) {
+    .note-row {
+      grid-template-columns: 1fr 20px;
+      gap: 6px 10px;
+      padding: 20px 6px;
     }
 
-    header {
-      margin: 70px 0 50px;
+    .note-date {
+      grid-column: 1 / -1;
+      padding-top: 0;
     }
   }
 </style>

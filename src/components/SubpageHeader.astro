@@ -1,0 +1,31 @@
+---
+interface Props {
+  zh?: boolean;
+  backHref: string;
+  backLabel: string;
+  zhHref: string;
+  enHref: string;
+}
+
+const { zh = false, backHref, backLabel, zhHref, enHref } = Astro.props;
+const base = import.meta.env.BASE_URL.endsWith("/")
+  ? import.meta.env.BASE_URL
+  : import.meta.env.BASE_URL + "/";
+---
+
+<nav class="subpage-bar" aria-label={zh ? "页面导航" : "Page navigation"}>
+  <div class="subpage-bar-left">
+    <a class="subpage-brand" href={zh ? `${base}zh/` : base}>
+      <span class="subpage-mark" aria-hidden="true">M</span>
+      <span>Mascott</span>
+    </a>
+    <span class="subpage-sep" aria-hidden="true">/</span>
+    <a class="subpage-back" href={backHref}>{backLabel}</a>
+  </div>
+
+  <div class="subpage-lang" aria-label={zh ? "语言切换" : "Language"}>
+    <a href={zhHref} aria-current={zh ? "page" : undefined}>中文</a>
+    <span aria-hidden="true">/</span>
+    <a href={enHref} aria-current={!zh ? "page" : undefined}>EN</a>
+  </div>
+</nav>

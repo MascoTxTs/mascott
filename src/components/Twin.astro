@@ -1,58 +1,375 @@
 ---
+import "../styles/theme.css";
+import SubpageHeader from "./SubpageHeader.astro";
+
 const { zh = false } = Astro.props;
 const base = import.meta.env.BASE_URL.replace(/\/?$/, "/");
-const topics = zh ? ["介绍一下自己", "你对什么感兴趣？", "这个网站是做什么的？", "怎么联系你？"] : ["Introduce yourself", "What interests you?", "What is this website for?", "How can I contact you?"];
+const topics = zh
+  ? ["介绍一下自己", "你对什么感兴趣？", "这个网站是做什么的？", "怎么联系你？"]
+  : ["Introduce yourself", "What interests you?", "What is this website for?", "How can I contact you?"];
 ---
 <!doctype html>
 <html lang={zh ? "zh-CN" : "en"}>
-<head><meta charset="UTF-8" /><meta name="viewport" content="width=device-width" /><title>{zh ? "数字分身" : "Digital twin"} — Mascott</title><link rel="icon" href={`${base}cat.svg`} /></head>
-<body>
-<main data-zh={String(zh)}>
-<nav><a href={`${base}${zh ? "zh/" : ""}`}>{zh ? "← 返回首页" : "← Home"}</a><a href={`${base}${zh ? "twin/" : "zh/twin/"}`}>{zh ? "English" : "中文"}</a></nav>
-<header><p class="eyebrow">MASCOTT / {zh ? "AI 分身" : "AI TWIN"}</p><h1>{zh ? "与我的数字分身聊聊。" : "Meet my digital twin."}</h1><p>{zh ? "这是 AI 分身，不是本人实时回复。发送后，问题和最近两轮对话会交给 DeepSeek 处理；请勿输入敏感信息。" : "An AI twin, not live replies from me. Your question and up to two recent turns are sent to DeepSeek. Please avoid sensitive information."}</p></header>
-<div class="topics" aria-label={zh ? "示例问题" : "Example questions"}>{topics.map(t => <button type="button" data-topic={t}>{t}</button>)}</div>
-<section id="conversation" role="log" aria-live="polite" aria-label={zh ? "对话记录" : "Conversation"}><p class="welcome">{zh ? "选择一个问题，或输入你想了解的内容。" : "Choose a question or type something you would like to know."}</p></section>
-<p id="chat-status" role="status" aria-live="polite">{zh ? "每浏览器每天 10 次，同一网络每天 20 次；全站另有额度上限。" : "10 requests per browser/day, 20 per network/day; site-wide caps also apply."}</p>
-<form id="chat"><label for="question">{zh ? "你的问题" : "Your question"}</label><div class="input-row"><input id="question" name="question" maxlength="300" required autocomplete="off" /><button type="submit">{zh ? "发送" : "Send"}</button></div></form>
-<footer><span>{zh ? "本站不保存聊天正文；刷新会清空本页对话，额度不会重置。" : "This site does not store chat text. Refresh clears this page, not your quota."}</span><button id="clear" type="button">{zh ? "清空对话" : "Clear chat"}</button></footer>
-<noscript>{zh ? "请启用 JavaScript 使用对话演示。" : "Enable JavaScript to use this demo."}</noscript>
-</main>
-<script>
- const zh = document.querySelector('main')?.dataset.zh === 'true';
- const input = document.querySelector<HTMLInputElement>('#question')!;
- const log = document.querySelector<HTMLElement>('#conversation')!;
- const status = document.querySelector<HTMLElement>('#chat-status')!;
- const greeting = log.innerHTML;
- let history: {role:string;content:string}[] = [];
- let busy=false;
- let visitorId: string;
- try { visitorId=localStorage.getItem('twin-visitor') || crypto.randomUUID(); localStorage.setItem('twin-visitor',visitorId); }
- catch { visitorId=crypto.randomUUID(); }
- const errors: Record<string,string[]>={quota:['今日或本月额度已用完，请稍后再来。','Daily or monthly quota reached. Please come back later.'],cooldown:['请间隔 10 秒后再发送。','Please wait 10 seconds before sending again.'],disabled:['分身暂时休息中。','The twin is currently paused.'],invalid:['请输入不超过 300 字符的问题。','Please enter a question of up to 300 characters.']};
- async function send(text:string){
-  text=text.trim();if(busy||!text)return;
-  if(text.length>300){status.textContent=errors.invalid[zh?0:1];return;}
-  busy=true;document.querySelectorAll<HTMLButtonElement>('button').forEach(b=>b.disabled=true);
-  status.textContent=zh?'正在回复……':'Thinking…';
-  try{
-   const root=import.meta.env.PUBLIC_SUPABASE_URL?.replace(/\/$/,'');
-   if(!root)throw Error('unavailable');
-   const response=await fetch(root+'/functions/v1/twin',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({visitorId,question:text,history}),signal:AbortSignal.timeout(35000)});
-   const data=await response.json();if(!response.ok)throw Error(data.code||'unavailable');
-   if(typeof data.answer!=='string')throw Error('unavailable');
-   log.querySelector('.welcome')?.remove();
-   for(const [name,content] of [[zh?'你':'You',text],['Mascott · AI',data.answer]]){const p=document.createElement('p');const strong=document.createElement('strong');strong.textContent=name+': ';p.append(strong,document.createTextNode(content));log.append(p);}
-   history=[...history,{role:'user',content:text},{role:'assistant',content:data.answer.slice(0,1000)}].slice(-4);
-   input.value='';log.scrollTop=log.scrollHeight;
-   status.textContent=(zh?`本浏览器今日剩余 ${data.remaining} 次；仍受网络和全站额度限制。`:`${data.remaining} browser requests left today; network and site caps apply.`)+(data.truncated?(zh?' 回答已达到长度上限。':' Reply reached the length limit.'):'');
-  }catch(error){const code=error instanceof Error?error.message:'unavailable';status.textContent=errors[code]?.[zh?0:1]||(zh?'暂时无法回复，输入已保留。请稍后重试；已发起的模型请求可能仍计入额度。':'Temporarily unavailable. Your input is preserved. An attempted model request may still count toward your quota.');input.value=text;}
-  finally{busy=false;document.querySelectorAll<HTMLButtonElement>('button').forEach(b=>b.disabled=false);input.focus();}
- }
- document.querySelector('#chat')?.addEventListener('submit',e=>{e.preventDefault();void send(input.value);});
- document.querySelectorAll<HTMLButtonElement>('[data-topic]').forEach(b=>b.addEventListener('click',()=>void send(b.dataset.topic!)));
- document.querySelector('#clear')?.addEventListener('click',()=>{if(busy)return;history=[];log.innerHTML=greeting;input.value='';status.textContent=zh?'对话已清空，额度不会重置。':'Chat cleared. Quota is unchanged.';input.focus();});
-</script>
-<style>
-:global(body){margin:0;background:#f3f3f1;color:#171717;font-family:Inter,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;line-height:1.7}main{max-width:760px;margin:auto;padding:40px 24px 72px}nav,footer{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}a{color:inherit;text-underline-offset:4px}header{margin:64px 0 32px}h1{font-size:clamp(30px,5vw,46px);font-weight:500;line-height:1.3}.eyebrow{font-size:12px;letter-spacing:.12em;color:#315e8c}header p,footer{color:#666}button,input{font:inherit}button{cursor:pointer;border:1px solid #ccc;background:transparent;color:inherit;padding:8px 14px;border-radius:3px}button:hover{border-color:#315e8c;color:#315e8c}:focus-visible{outline:2px solid #315e8c;outline-offset:3px}.topics{display:flex;flex-wrap:wrap;gap:8px}#conversation{margin:24px 0;padding:16px;border-block:1px solid #d2d2cf;min-height:180px;max-height:400px;overflow:auto;overflow-wrap:anywhere}.input-row{display:flex;gap:12px}input{min-width:0;flex:1;border:1px solid #bbb;background:#fff;padding:10px;border-radius:3px}label{display:block;margin-bottom:8px}footer{font-size:12px;margin-top:24px;align-items:center}@media(max-width:480px){main{padding:24px 16px}header{margin-top:40px}.topics button{font-size:14px}}
-</style>
-</body></html>
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width" />
+    <title>{zh ? "数字分身" : "Digital twin"} — Mascott</title>
+    <link rel="icon" href={`${base}cat.svg`} />
+  </head>
+  <body>
+    <main class="subpage-wrap" data-zh={String(zh)}>
+      <SubpageHeader
+        zh={zh}
+        backHref={`${base}${zh ? "zh/" : ""}`}
+        backLabel={zh ? "首页" : "Home"}
+        zhHref={`${base}zh/twin/`}
+        enHref={`${base}twin/`}
+      />
+
+      <header class="subpage-header">
+        <p class="subpage-eyebrow">MASCOTT / {zh ? "AI 分身" : "AI TWIN"}</p>
+        <h1 class="subpage-title">
+          {zh ? "与我的数字分身聊聊。" : "Meet my digital twin."}
+        </h1>
+        <p class="subpage-lead">
+          {zh
+            ? "这是 AI 分身，不是本人实时回复。发送后，问题和最近两轮对话会交给 DeepSeek 处理；请勿输入敏感信息。"
+            : "An AI twin, not live replies from me. Your question and up to two recent turns are sent to DeepSeek. Please avoid sensitive information."}
+        </p>
+      </header>
+
+      <div class="twin-body">
+        <div class="topics" aria-label={zh ? "示例问题" : "Example questions"}>
+          {topics.map((t) => (
+            <button type="button" data-topic={t}>
+              {t}
+            </button>
+          ))}
+        </div>
+
+        <section
+          id="conversation"
+          role="log"
+          aria-live="polite"
+          aria-label={zh ? "对话记录" : "Conversation"}
+        >
+          <p class="welcome">
+            {zh
+              ? "选择一个问题，或输入你想了解的内容。"
+              : "Choose a question or type something you would like to know."}
+          </p>
+        </section>
+
+        <p id="chat-status" role="status" aria-live="polite">
+          {zh
+            ? "每浏览器每天 10 次，同一网络每天 20 次；全站另有额度上限。"
+            : "10 requests per browser/day, 20 per network/day; site-wide caps also apply."}
+        </p>
+
+        <form id="chat">
+          <label for="question" class="chat-label">
+            {zh ? "你的问题" : "Your question"}
+          </label>
+          <div class="input-row">
+            <input
+              id="question"
+              name="question"
+              maxlength="300"
+              required
+              autocomplete="off"
+              placeholder={zh ? "输入问题（最多 300 字）……" : "Type a question (max 300 chars)…"}
+            />
+            <button type="submit" class="send-btn">
+              {zh ? "发送" : "Send"}
+            </button>
+          </div>
+        </form>
+
+        <footer class="subpage-footer twin-footer">
+          <span>
+            {zh
+              ? "本站不保存聊天正文；刷新会清空本页对话，额度不会重置。"
+              : "This site does not store chat text. Refresh clears this page, not your quota."}
+          </span>
+          <button id="clear" type="button" class="clear-btn">
+            {zh ? "清空对话" : "Clear chat"}
+          </button>
+        </footer>
+
+        <noscript>
+          {zh ? "请启用 JavaScript 使用对话演示。" : "Enable JavaScript to use this demo."}
+        </noscript>
+      </div>
+    </main>
+
+    <script>
+      const zh = document.querySelector("main")?.dataset.zh === "true";
+      const input = document.querySelector<HTMLInputElement>("#question")!;
+      const log = document.querySelector<HTMLElement>("#conversation")!;
+      const status = document.querySelector<HTMLElement>("#chat-status")!;
+      const greeting = log.innerHTML;
+      let history: { role: string; content: string }[] = [];
+      let busy = false;
+      let visitorId: string;
+      try {
+        visitorId = localStorage.getItem("twin-visitor") || crypto.randomUUID();
+        localStorage.setItem("twin-visitor", visitorId);
+      } catch {
+        visitorId = crypto.randomUUID();
+      }
+      const errors: Record<string, string[]> = {
+        quota: [
+          "今日或本月额度已用完，请稍后再来。",
+          "Daily or monthly quota reached. Please come back later.",
+        ],
+        cooldown: [
+          "请间隔 10 秒后再发送。",
+          "Please wait 10 seconds before sending again.",
+        ],
+        disabled: ["分身暂时休息中。", "The twin is currently paused."],
+        invalid: [
+          "请输入不超过 300 字符的问题。",
+          "Please enter a question of up to 300 characters.",
+        ],
+      };
+      async function send(text: string) {
+        text = text.trim();
+        if (busy || !text) return;
+        if (text.length > 300) {
+          status.textContent = errors.invalid[zh ? 0 : 1];
+          return;
+        }
+        busy = true;
+        document.querySelectorAll<HTMLButtonElement>("button").forEach((b) => (b.disabled = true));
+        status.textContent = zh ? "正在回复……" : "Thinking…";
+        try {
+          const root = import.meta.env.PUBLIC_SUPABASE_URL?.replace(/\/$/, "");
+          if (!root) throw Error("unavailable");
+          const response = await fetch(root + "/functions/v1/twin", {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({ visitorId, question: text, history }),
+            signal: AbortSignal.timeout(35000),
+          });
+          const data = await response.json();
+          if (!response.ok) throw Error(data.code || "unavailable");
+          if (typeof data.answer !== "string") throw Error("unavailable");
+          log.querySelector(".welcome")?.remove();
+          for (const [name, content] of [
+            [zh ? "你" : "You", text],
+            ["Mascott · AI", data.answer],
+          ]) {
+            const p = document.createElement("p");
+            p.className = name === "Mascott · AI" ? "msg msg-ai" : "msg msg-user";
+            const strong = document.createElement("strong");
+            strong.textContent = name + ": ";
+            p.append(strong, document.createTextNode(content));
+            log.append(p);
+          }
+          history = [
+            ...history,
+            { role: "user", content: text },
+            { role: "assistant", content: data.answer.slice(0, 1000) },
+          ].slice(-4);
+          input.value = "";
+          log.scrollTop = log.scrollHeight;
+          status.textContent =
+            (zh
+              ? `本浏览器今日剩余 ${data.remaining} 次；仍受网络和全站额度限制。`
+              : `${data.remaining} browser requests left today; network and site caps apply.`) +
+            (data.truncated
+              ? zh
+                ? " 回答已达到长度上限。"
+                : " Reply reached the length limit."
+              : "");
+        } catch (error) {
+          const code = error instanceof Error ? error.message : "unavailable";
+          status.textContent =
+            errors[code]?.[zh ? 0 : 1] ||
+            (zh
+              ? "暂时无法回复，输入已保留。请稍后重试；已发起的模型请求可能仍计入额度。"
+              : "Temporarily unavailable. Your input is preserved. An attempted model request may still count toward your quota.");
+          input.value = text;
+        } finally {
+          busy = false;
+          document.querySelectorAll<HTMLButtonElement>("button").forEach((b) => (b.disabled = false));
+          input.focus();
+        }
+      }
+      document.querySelector("#chat")?.addEventListener("submit", (e) => {
+        e.preventDefault();
+        void send(input.value);
+      });
+      document
+        .querySelectorAll<HTMLButtonElement>("[data-topic]")
+        .forEach((b) => b.addEventListener("click", () => void send(b.dataset.topic!)));
+      document.querySelector("#clear")?.addEventListener("click", () => {
+        if (busy) return;
+        history = [];
+        log.innerHTML = greeting;
+        input.value = "";
+        status.textContent = zh ? "对话已清空，额度不会重置。" : "Chat cleared. Quota is unchanged.";
+        input.focus();
+      });
+    </script>
+
+    <style>
+      .twin-body {
+        padding-top: 28px;
+      }
+
+      .topics {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 8px;
+      }
+
+      .topics button {
+        cursor: pointer;
+        border: 1px solid var(--line-strong);
+        border-radius: var(--radius);
+        background: var(--surface);
+        color: var(--ink-secondary);
+        padding: 7px 13px;
+        font-family: var(--font-sans);
+        font-size: 13px;
+        transition: border-color 160ms ease, color 160ms ease, background-color 160ms ease;
+      }
+
+      .topics button:hover {
+        border-color: var(--accent);
+        color: var(--accent);
+        background: #ffffff;
+      }
+
+      #conversation {
+        margin: 22px 0 14px;
+        padding: 20px;
+        border: 1px solid var(--line);
+        border-radius: var(--radius);
+        background: var(--surface);
+        min-height: 210px;
+        max-height: 420px;
+        overflow: auto;
+        overflow-wrap: anywhere;
+        font-size: 14.5px;
+        line-height: 1.8;
+      }
+
+      #conversation .welcome {
+        margin: 0;
+        color: var(--ink-muted);
+      }
+
+      #conversation :global(.msg) {
+        margin: 0 0 14px;
+        padding-bottom: 14px;
+        border-bottom: 1px solid var(--line);
+      }
+
+      #conversation :global(.msg:last-child) {
+        margin-bottom: 0;
+        padding-bottom: 0;
+        border-bottom: 0;
+      }
+
+      #conversation :global(.msg-ai strong) {
+        color: var(--accent);
+      }
+
+      #chat-status {
+        margin: 0 0 18px;
+        font-family: var(--font-mono);
+        font-size: 11.5px;
+        color: var(--ink-muted);
+      }
+
+      .chat-label {
+        display: block;
+        margin-bottom: 8px;
+        font-size: 13px;
+        font-weight: 500;
+        color: var(--ink-secondary);
+      }
+
+      .input-row {
+        display: flex;
+        gap: 10px;
+      }
+
+      input {
+        min-width: 0;
+        flex: 1;
+        border: 1px solid var(--line-strong);
+        border-radius: var(--radius);
+        background: var(--surface);
+        padding: 11px 14px;
+        color: var(--ink);
+        font-family: var(--font-sans);
+        font-size: 14.5px;
+        transition: border-color 160ms ease, background-color 160ms ease;
+      }
+
+      input:focus {
+        outline: none;
+        border-color: var(--accent);
+        background: #ffffff;
+      }
+
+      .send-btn {
+        cursor: pointer;
+        border: 1px solid var(--ink);
+        border-radius: var(--radius);
+        background: var(--ink);
+        color: #ffffff;
+        padding: 10px 20px;
+        font-family: var(--font-sans);
+        font-size: 14px;
+        font-weight: 500;
+        transition: background-color 160ms ease, border-color 160ms ease;
+      }
+
+      .send-btn:hover {
+        background: var(--accent);
+        border-color: var(--accent);
+      }
+
+      button:disabled {
+        opacity: 0.55;
+        cursor: wait;
+      }
+
+      .twin-footer {
+        margin-top: 32px;
+        font-size: 12.5px;
+      }
+
+      .clear-btn {
+        cursor: pointer;
+        border: 1px solid var(--line-strong);
+        border-radius: var(--radius);
+        background: var(--surface);
+        color: var(--ink-secondary);
+        padding: 6px 12px;
+        font-family: var(--font-sans);
+        font-size: 12.5px;
+        transition: border-color 160ms ease, color 160ms ease;
+      }
+
+      .clear-btn:hover {
+        border-color: var(--accent);
+        color: var(--accent);
+      }
+
+      @media (max-width: 520px) {
+        .input-row {
+          flex-direction: column;
+        }
+
+        .send-btn {
+          width: 100%;
+        }
+      }
+    </style>
+  </body>
+</html>

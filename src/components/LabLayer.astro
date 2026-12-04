@@ -1,98 +1,123 @@
 ---
-// Shared "lab" visual layer for the bilingual homepages:
-// grid background, mono meta labels,
-// scroll reveal, active-nav indicator and a small coordinate readout.
+import "../styles/theme.css";
 const { zh = false } = Astro.props;
 ---
+
 <div class="lab-readout" aria-hidden="true">
   <span data-lab-section>{zh ? "§ 序" : "§ INTRO"}</span>
   <span data-lab-y>Y 000%</span>
 </div>
 
 <style is:global>
+  /* =========================
+     HOMEPAGE UNIFIED DESIGN LAYER
+  ========================= */
   html body:not(#lab) {
-    --lab-ink: #151515;
-    --lab-muted: #6b6b68;
-    --lab-line: #d4d4d0;
-    --lab-blue: #315e8c;
-    --lab-mono: "JetBrains Mono", "SFMono-Regular", ui-monospace, Consolas, monospace;
-    --lab-sans: Inter, "Noto Sans SC", "Source Han Sans SC", "PingFang SC",
-      "Microsoft YaHei", -apple-system, "Segoe UI", sans-serif;
-    font-family: var(--lab-sans);
-    background-color: #f4f4f2;
-    background-image:
-      linear-gradient(rgba(23, 23, 23, 0.045) 1px, transparent 1px),
-      linear-gradient(90deg, rgba(23, 23, 23, 0.045) 1px, transparent 1px);
-    background-size: 32px 32px;
-    background-attachment: fixed;
+    background-color: var(--bg);
+    color: var(--ink);
+    font-family: var(--font-sans);
   }
 
-  /* Chinese page: sans-serif throughout */
-  html[lang="zh-CN"] body:not(#lab) h1,
-  html[lang="zh-CN"] body:not(#lab) h2,
-  html[lang="zh-CN"] body:not(#lab) h3,
-  html[lang="zh-CN"] body:not(#lab) h4,
-  html[lang="zh-CN"] body:not(#lab) .intro-text {
-    font-family: var(--lab-sans);
-    letter-spacing: 0;
+  /* Page grid & architectural spine */
+  html body:not(#lab) .page {
+    width: min(1140px, calc(100% - 56px));
+    grid-template-columns: 224px minmax(0, 1fr);
+    gap: 64px;
   }
-  html[lang="zh-CN"] body:not(#lab) .intro h2 { font-weight: 600; line-height: 1.25; }
-  html[lang="zh-CN"] body:not(#lab) .section-heading h3 { font-weight: 600; }
 
-  /* Mono meta labels */
-  html body:not(#lab) .eyebrow,
-  html body:not(#lab) .section-heading span,
-  html body:not(#lab) .note-date,
-  html body:not(#lab) .activity-date,
-  html body:not(#lab) .activity-type,
-  html body:not(#lab) .side-mark,
-  html body:not(#lab) .footer-mark,
-  html body:not(#lab) .project-kind,
-  html body:not(#lab) .lab-readout {
-    font-family: var(--lab-mono);
+  html body:not(#lab) .sidebar {
+    padding: 56px 24px 36px 0;
+    border-right: 1px solid rgba(22, 22, 20, 0.08);
   }
-  html body:not(#lab) .section-heading span::before { content: "["; color: #aaa; }
-  html body:not(#lab) .section-heading span::after { content: "]"; color: #aaa; }
-  html body:not(#lab) .eyebrow::before { content: "> "; color: var(--lab-blue); }
 
-  /* Content panel sits on a solid sheet above the grid */
-  html body:not(#lab) .content > .intro,
-  html body:not(#lab) .content > .section {
+  html body:not(#lab) .portrait {
+    width: 40px;
+    height: 40px;
+    border: 1px solid var(--ink);
+    background: var(--surface);
+    font-family: var(--font-serif);
+    font-size: 16px;
+    color: var(--ink);
+  }
+
+  html body:not(#lab) .identity h1 {
+    font-family: var(--font-sans);
+    font-size: 16px;
+    font-weight: 500;
+    letter-spacing: 0.03em;
+    color: var(--ink);
+  }
+
+  html body:not(#lab) .name-en {
+    margin-top: 2px;
+    font-family: var(--font-mono);
+    font-size: 11.5px;
+    letter-spacing: 0.04em;
+    color: var(--ink-muted);
+  }
+
+  html body:not(#lab) .bio {
+    margin-top: 24px;
+    color: var(--ink-secondary);
+    font-size: 13.5px;
+    line-height: 1.85;
+  }
+
+  html body:not(#lab) .sidebar-divider {
+    background: var(--line);
+    margin: 22px 0;
+  }
+
+  /* Language switch: eliminate harsh #06c */
+  html body:not(#lab) .language-switch {
+    margin-bottom: 20px;
+    font-family: var(--font-mono);
+    font-size: 11px;
+    letter-spacing: 0.04em;
+    gap: 8px;
+  }
+
+  html body:not(#lab) .language-switch a {
+    color: var(--ink-secondary);
+    text-decoration: none;
+    padding-bottom: 2px;
+    border-bottom: 1px solid transparent;
+  }
+
+  html body:not(#lab) .language-switch a:hover {
+    color: var(--accent);
+    border-bottom-color: var(--accent);
+  }
+
+  html[lang="zh-CN"] body:not(#lab) .language-switch a:first-child,
+  html[lang="en"] body:not(#lab) .language-switch a:last-child {
+    color: var(--ink);
+    font-weight: 500;
+    border-bottom-color: var(--accent);
+  }
+
+  html body:not(#lab) .language-switch span {
+    color: var(--line-strong);
+  }
+
+  /* Sidebar nav & links */
+  html body:not(#lab) .nav {
+    gap: 10px;
+  }
+
+  html body:not(#lab) .nav a,
+  html body:not(#lab) .links a {
+    color: var(--ink-secondary);
+    font-size: 13.5px;
+    line-height: 1.5;
+    transition: color 160ms ease;
+  }
+
+  html body:not(#lab) .nav a {
     position: relative;
-  }
-  html body:not(#lab) .intro::after {
-    content: "x:0 y:0";
-    position: absolute;
-    right: 0;
-    top: 4px;
-    font: 10px var(--lab-mono);
-    color: #a5a5a1;
+    padding-left: 16px;
   }
 
-  /* Crosshair markers on section rules */
-  html body:not(#lab) .content > .section::before {
-    content: "+";
-    position: absolute;
-    left: -5px;
-    top: -9px;
-    font: 12px var(--lab-mono);
-    color: var(--lab-blue);
-    opacity: 0.7;
-  }
-
-  /* Hover */
-  html body:not(#lab) .research-item,
-  html body:not(#lab) .note-item {
-    transition: background-color 180ms ease, padding-left 180ms ease;
-  }
-  html body:not(#lab) .research-item:hover,
-  html body:not(#lab) .note-item:hover {
-    background-color: rgba(49, 94, 140, 0.05);
-    padding-left: 14px;
-  }
-
-  /* Active nav indicator */
-  html body:not(#lab) .nav a { position: relative; padding-left: 14px; }
   html body:not(#lab) .nav a::before {
     content: "";
     position: absolute;
@@ -100,18 +125,413 @@ const { zh = false } = Astro.props;
     top: 50%;
     width: 6px;
     height: 1px;
-    background: #bbb;
-    transition: width 160ms ease, background 160ms ease;
+    background: var(--line-strong);
+    transition: width 180ms var(--ease), background 180ms ease;
   }
-  html body:not(#lab) .nav a.is-active { color: var(--lab-ink); font-weight: 600; }
-  html body:not(#lab) .nav a.is-active::before { width: 10px; background: var(--lab-blue); }
+
+  html body:not(#lab) .nav a.is-active {
+    color: var(--ink);
+    font-weight: 500;
+  }
+
+  html body:not(#lab) .nav a.is-active::before {
+    width: 11px;
+    background: var(--accent);
+  }
+
+  html body:not(#lab) .nav a:hover,
+  html body:not(#lab) .links a:hover {
+    color: var(--accent);
+  }
+
+  html body:not(#lab) .side-mark {
+    font-family: var(--font-mono);
+    font-size: 11px;
+    color: var(--ink-muted);
+    opacity: 0.7;
+  }
+
+  /* Content column & rhythm */
+  html body:not(#lab) .content {
+    padding: 56px 0 84px;
+  }
+
+  html body:not(#lab) .content > .intro,
+  html body:not(#lab) .content > .section {
+    position: relative;
+  }
+
+  html body:not(#lab) .intro {
+    grid-template-columns: 28px 1fr;
+    gap: 16px;
+    padding-bottom: 52px;
+    border-bottom: 1px solid var(--line);
+  }
+
+  html body:not(#lab) .intro::after {
+    content: "x:0 y:0";
+    position: absolute;
+    right: 0;
+    top: 4px;
+    font: 10px var(--font-mono);
+    color: var(--ink-muted);
+    opacity: 0.75;
+  }
+
+  html body:not(#lab) .section-mark {
+    color: var(--accent);
+    font-family: var(--font-serif);
+    font-size: 19px;
+    padding-top: 2px;
+  }
+
+  html body:not(#lab) .eyebrow {
+    margin: 0 0 14px;
+    font-family: var(--font-mono);
+    font-size: 11px;
+    letter-spacing: 0.12em;
+    color: var(--ink-muted);
+  }
+
+  html body:not(#lab) .eyebrow::before {
+    content: "> ";
+    color: var(--accent);
+  }
+
+  html body:not(#lab) .intro h2 {
+    max-width: 660px;
+    font-family: var(--font-serif);
+    font-size: clamp(34px, 4vw, 48px);
+    font-weight: 400;
+    letter-spacing: -0.025em;
+    line-height: 1.12;
+    color: var(--ink);
+  }
+
+  html body:not(#lab) .intro-text {
+    max-width: 56ch;
+    margin: 20px 0 0;
+    color: var(--ink-secondary);
+    font-family: var(--font-sans);
+    font-size: 16px;
+    line-height: 1.8;
+  }
+
+  /* Sections: consistent rhythm, remove jarring contact margin-top */
+  html body:not(#lab) .section {
+    padding: 48px 0;
+    margin-top: 0;
+    border-bottom: 1px solid var(--line);
+  }
+
+  html body:not(#lab) .content > .section::before {
+    content: "+";
+    position: absolute;
+    left: -5px;
+    top: -10px;
+    font: 12px var(--font-mono);
+    color: var(--accent);
+    opacity: 0.65;
+  }
+
+  html body:not(#lab) .section-heading {
+    gap: 12px;
+    margin-bottom: 24px;
+  }
+
+  html body:not(#lab) .section-heading span {
+    font-family: var(--font-mono);
+    font-size: 11px;
+    color: var(--accent);
+  }
+
+  html body:not(#lab) .section-heading span::before {
+    content: "[";
+    color: var(--line-strong);
+  }
+
+  html body:not(#lab) .section-heading span::after {
+    content: "]";
+    color: var(--line-strong);
+  }
+
+  html body:not(#lab) .section-heading h3 {
+    font-family: var(--font-serif);
+    font-size: 21px;
+    font-weight: 400;
+    color: var(--ink);
+  }
+
+  /* Research & Notes unified rows */
+  html body:not(#lab) .research-list,
+  html body:not(#lab) .notes-list {
+    border-top: 1px solid var(--line);
+  }
+
+  html body:not(#lab) .research-item,
+  html body:not(#lab) .note-item {
+    border-bottom: 1px solid var(--line);
+    padding: 20px 8px;
+    transition: background-color 180ms ease, padding-left 180ms var(--ease);
+  }
+
+  html body:not(#lab) .research-item {
+    grid-template-columns: 44px 1fr 24px;
+  }
+
+  html body:not(#lab) .note-item {
+    grid-template-columns: 88px 1fr 24px;
+    gap: 14px;
+  }
+
+  html body:not(#lab) .research-item:hover,
+  html body:not(#lab) .note-item:hover {
+    background-color: var(--surface-hover);
+    padding-left: 14px;
+  }
+
+  html body:not(#lab) .research-symbol {
+    color: var(--accent);
+    font-size: 18px;
+  }
+
+  html body:not(#lab) .research-main h4 {
+    font-size: 18px;
+    color: var(--ink);
+  }
+
+  html body:not(#lab) .research-main p,
+  html body:not(#lab) .note-content p {
+    margin: 5px 0 0;
+    color: var(--ink-secondary);
+    font-size: 14px;
+    line-height: 1.65;
+  }
+
+  html body:not(#lab) .note-date {
+    font-family: var(--font-mono);
+    font-size: 11.5px;
+    color: var(--ink-muted);
+  }
+
+  /* Eliminate harsh #06c on note titles */
+  html body:not(#lab) .note-content h4 {
+    color: var(--ink);
+    font-size: 18px;
+    text-decoration: none;
+    transition: color 160ms ease;
+  }
+
+  html body:not(#lab) .note-item:hover .note-content h4 {
+    color: var(--accent);
+  }
+
+  html body:not(#lab) .research-arrow,
+  html body:not(#lab) .note-arrow {
+    color: var(--ink-muted);
+    font-family: var(--font-mono);
+    font-size: 13px;
+  }
+
+  html body:not(#lab) .note-item:hover .note-arrow,
+  html body:not(#lab) .research-item:hover .research-arrow {
+    color: var(--accent);
+  }
+
+  html body:not(#lab) .notes-foot {
+    margin-top: 20px;
+    color: var(--ink-muted);
+    font-family: var(--font-sans);
+    font-size: 13.5px;
+    line-height: 1.75;
+  }
+
+  /* Activity */
+  html body:not(#lab) .activity-year {
+    font-family: var(--font-mono);
+    font-size: 12px;
+    color: var(--ink-muted);
+    letter-spacing: 0.06em;
+  }
+
+  html body:not(#lab) .activity-date,
+  html body:not(#lab) .activity-type {
+    font-family: var(--font-mono);
+  }
+
+  html body:not(#lab) .activity-date strong {
+    font-family: var(--font-mono);
+    font-size: 15px;
+    font-weight: 500;
+    color: var(--ink);
+  }
+
+  html body:not(#lab) .activity-type {
+    color: var(--accent);
+    font-size: 10.5px;
+  }
+
+  html body:not(#lab) .activity-line::before {
+    background: var(--line);
+  }
+
+  html body:not(#lab) .activity-line span {
+    border-color: var(--accent);
+    background: var(--bg);
+  }
+
+  html body:not(#lab) .activity-icon {
+    border-color: var(--line);
+    background: var(--surface);
+    color: var(--accent);
+  }
+
+  html body:not(#lab) .activity-body h4 {
+    font-size: 19px;
+    color: var(--ink);
+  }
+
+  html body:not(#lab) .activity-body h4 span {
+    text-decoration-color: var(--accent);
+    text-underline-offset: 4px;
+  }
+
+  html body:not(#lab) .activity-description {
+    color: var(--ink-secondary);
+    font-size: 14.5px;
+    line-height: 1.75;
+  }
+
+  html body:not(#lab) .activity-links a,
+  html body:not(#lab) .contact-links a,
+  html body:not(#lab) .feedback-line a {
+    color: var(--accent);
+    text-decoration: underline;
+    text-decoration-color: rgba(44, 82, 122, 0.35);
+    text-decoration-thickness: 1px;
+    text-underline-offset: 4px;
+  }
+
+  html body:not(#lab) .activity-links a:hover,
+  html body:not(#lab) .contact-links a:hover,
+  html body:not(#lab) .feedback-line a:hover {
+    color: var(--accent-hover);
+    text-decoration-color: var(--accent-hover);
+  }
+
+  /* Archive & Contact & Feedback & Footer */
+  html body:not(#lab) .archive-box {
+    grid-template-columns: 44px 1fr;
+    gap: 14px;
+    padding: 8px 0;
+  }
+
+  html body:not(#lab) .archive-symbol {
+    color: var(--accent);
+    font-size: 24px;
+  }
+
+  html body:not(#lab) .archive-box h4 {
+    font-size: 18px;
+    color: var(--ink);
+  }
+
+  html body:not(#lab) .archive-box p,
+  html body:not(#lab) .contact-intro {
+    color: var(--ink-secondary);
+    font-size: 14.5px;
+    line-height: 1.85;
+  }
+
+  html body:not(#lab) .feedback-section {
+    margin-top: 0;
+    padding: 26px 0;
+    border-top: 0;
+    border-bottom: 1px solid var(--line);
+  }
+
+  html body:not(#lab) .feedback-line {
+    font-size: 13.5px;
+    color: var(--ink-secondary);
+  }
+
+  html body:not(#lab) footer {
+    padding-top: 24px;
+    font-family: var(--font-mono);
+    font-size: 11.5px;
+    color: var(--ink-muted);
+  }
+
+  html body:not(#lab) .footer-mark {
+    font-family: var(--font-mono);
+    color: var(--ink);
+  }
+
+  /* =========================
+     CHINESE TYPOGRAPHY POLISH
+  ========================= */
+  html[lang="zh-CN"] body:not(#lab) h1,
+  html[lang="zh-CN"] body:not(#lab) h2,
+  html[lang="zh-CN"] body:not(#lab) h3,
+  html[lang="zh-CN"] body:not(#lab) h4,
+  html[lang="zh-CN"] body:not(#lab) .intro-text,
+  html[lang="zh-CN"] body:not(#lab) .notes-foot {
+    font-family: var(--font-sans);
+  }
+
+  html[lang="zh-CN"] body:not(#lab) .intro h2 {
+    font-size: clamp(30px, 3.6vw, 44px);
+    font-weight: 500;
+    line-height: 1.3;
+    letter-spacing: -0.015em;
+  }
+
+  html[lang="zh-CN"] body:not(#lab) .intro-text {
+    font-size: 15.5px;
+    line-height: 1.85;
+    letter-spacing: 0.01em;
+  }
+
+  html[lang="zh-CN"] body:not(#lab) .section-heading h3 {
+    font-size: 19px;
+    font-weight: 500;
+    letter-spacing: 0.02em;
+  }
+
+  html[lang="zh-CN"] body:not(#lab) .research-main h4,
+  html[lang="zh-CN"] body:not(#lab) .note-content h4,
+  html[lang="zh-CN"] body:not(#lab) .activity-body h4,
+  html[lang="zh-CN"] body:not(#lab) .archive-box h4 {
+    font-weight: 500;
+    font-size: 17.5px;
+    line-height: 1.45;
+  }
+
+  html[lang="zh-CN"] body:not(#lab) .research-main p,
+  html[lang="zh-CN"] body:not(#lab) .note-content p,
+  html[lang="zh-CN"] body:not(#lab) .activity-description,
+  html[lang="zh-CN"] body:not(#lab) .archive-box p,
+  html[lang="zh-CN"] body:not(#lab) .contact-intro {
+    font-size: 14.5px;
+    line-height: 1.85;
+  }
 
   /* Scroll reveal */
-  .js-reveal .reveal { opacity: 0; transform: translateY(14px); transition: opacity 600ms ease, transform 600ms ease; }
-  .js-reveal .reveal.is-in { opacity: 1; transform: none; }
+  .js-reveal .reveal {
+    opacity: 0;
+    transform: translateY(12px);
+    transition: opacity 560ms var(--ease), transform 560ms var(--ease);
+  }
+  .js-reveal .reveal.is-in {
+    opacity: 1;
+    transform: none;
+  }
   @media (prefers-reduced-motion: reduce) {
-    .js-reveal .reveal { opacity: 1; transform: none; transition: none; }
-    html { scroll-behavior: auto !important; }
+    .js-reveal .reveal {
+      opacity: 1;
+      transform: none;
+      transition: none;
+    }
   }
 
   /* Coordinate readout */
@@ -121,19 +541,52 @@ const { zh = false } = Astro.props;
     bottom: 16px;
     display: flex;
     gap: 12px;
-    padding: 5px 9px;
+    padding: 5px 10px;
+    font-family: var(--font-mono);
     font-size: 10px;
-    color: #777;
-    background: rgba(244, 244, 242, 0.9);
-    border: 1px solid var(--lab-line);
+    color: var(--ink-muted);
+    background: rgba(245, 245, 242, 0.92);
+    border: 1px solid var(--line);
     z-index: 20;
     pointer-events: none;
   }
-  .lab-readout [data-lab-y] { color: var(--lab-blue); }
+  .lab-readout [data-lab-y] {
+    color: var(--accent);
+  }
+
+  /* Mobile responsive */
   @media (max-width: 760px) {
-    .lab-readout { display: none; }
-    html body:not(#lab) .sidebar { min-width: 0; max-width: 100%; }
-    html body:not(#lab) .nav { flex-wrap: wrap; gap: 10px 18px; }
+    .lab-readout {
+      display: none;
+    }
+    html body:not(#lab) .page {
+      width: calc(100% - 32px);
+      gap: 0;
+    }
+    html body:not(#lab) .sidebar {
+      min-width: 0;
+      max-width: 100%;
+      padding: 28px 0 24px;
+      border-right: 0;
+      border-bottom: 1px solid var(--line);
+    }
+    html body:not(#lab) .content {
+      padding: 36px 0 64px;
+    }
+    html body:not(#lab) .nav {
+      flex-wrap: wrap;
+      gap: 10px 18px;
+    }
+    html body:not(#lab) .research-item {
+      grid-template-columns: 32px 1fr 20px;
+    }
+    html body:not(#lab) .note-item {
+      grid-template-columns: 1fr 20px;
+      gap: 4px 10px;
+    }
+    html body:not(#lab) .note-date {
+      grid-column: 1 / -1;
+    }
   }
 </style>
 
@@ -144,8 +597,13 @@ const { zh = false } = Astro.props;
     document.documentElement.classList.add("js-reveal");
     targets.forEach((t) => t.classList.add("reveal"));
     const io = new IntersectionObserver((entries) => {
-      entries.forEach((e) => { if (e.isIntersecting) { e.target.classList.add("is-in"); io.unobserve(e.target); } });
-    }, { rootMargin: "0px 0px -8% 0px" });
+      entries.forEach((e) => {
+        if (e.isIntersecting) {
+          e.target.classList.add("is-in");
+          io.unobserve(e.target);
+        }
+      });
+    }, { rootMargin: "0px 0px -6% 0px" });
     targets.forEach((t) => io.observe(t));
   }
 
@@ -157,7 +615,9 @@ const { zh = false } = Astro.props;
     let current: HTMLAnchorElement | null = null;
     for (const a of navLinks) {
       const el = document.querySelector<HTMLElement>(a.getAttribute("href")!);
-      if (el && el.offsetParent !== null && el.getBoundingClientRect().top < innerHeight * 0.35) current = a;
+      if (el && el.offsetParent !== null && el.getBoundingClientRect().top < innerHeight * 0.35) {
+        current = a;
+      }
     }
     navLinks.forEach((a) => a.classList.toggle("is-active", a === current));
     if (label && current) label.textContent = "§ " + current.textContent!.trim().toUpperCase();
