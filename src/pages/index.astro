@@ -1,5 +1,6 @@
 ---
 import ProjectHighlights from "../components/ProjectHighlights.astro";
+import LabLayer from "../components/LabLayer.astro";
 import { getCollection } from "astro:content";
 
 const base = import.meta.env.BASE_URL.endsWith("/")
@@ -100,6 +101,7 @@ notes.sort(
         <a href="#projects">Projects</a>
         <a href="#notes">Notes</a>
         <a href="#archive">Archive</a>
+        <a href="#contact">Contact</a>
       </nav>
 
       <div class="sidebar-divider"></div>
@@ -314,6 +316,7 @@ notes.sort(
       <section
         id="archive"
         class="section archive-section"
+       
       >
 
         <div class="section-heading">
@@ -419,6 +422,8 @@ notes.sort(
       </section>
 
     </main>
+
+    <LabLayer />
 
   </body>
 

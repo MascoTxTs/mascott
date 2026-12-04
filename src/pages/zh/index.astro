@@ -1,5 +1,6 @@
 ---
 import ProjectHighlights from "../../components/ProjectHighlights.astro";
+import LabLayer from "../../components/LabLayer.astro";
 import { getCollection } from "astro:content";
 
 const base = import.meta.env.BASE_URL.endsWith("/")
@@ -145,15 +146,11 @@ notes.sort(
       </div>
 
       <nav class="nav">
-
         <a href="#research">研究</a>
-
         <a href="#projects">项目 / 活动</a>
-
         <a href="#notes">记录</a>
-
         <a href="#archive">档案</a>
-
+        <a href="#contact">联系</a>
       </nav>
 
       <div class="sidebar-divider"></div>
@@ -434,6 +431,7 @@ notes.sort(
         id="archive"
 
         class="section archive-section"
+       
 
       >
 
@@ -574,6 +572,8 @@ notes.sort(
     </section>
 
   </main>
+
+  <LabLayer zh />
 
 </body>
 

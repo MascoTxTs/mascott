@@ -1,0 +1,169 @@
+---
+// Shared "lab" visual layer for the bilingual homepages:
+// grid background, mono meta labels,
+// scroll reveal, active-nav indicator and a small coordinate readout.
+const { zh = false } = Astro.props;
+---
+<div class="lab-readout" aria-hidden="true">
+  <span data-lab-section>{zh ? "§ 序" : "§ INTRO"}</span>
+  <span data-lab-y>Y 000%</span>
+</div>
+
+<style is:global>
+  html body:not(#lab) {
+    --lab-ink: #151515;
+    --lab-muted: #6b6b68;
+    --lab-line: #d4d4d0;
+    --lab-blue: #315e8c;
+    --lab-mono: "JetBrains Mono", "SFMono-Regular", ui-monospace, Consolas, monospace;
+    --lab-sans: Inter, "Noto Sans SC", "Source Han Sans SC", "PingFang SC",
+      "Microsoft YaHei", -apple-system, "Segoe UI", sans-serif;
+    font-family: var(--lab-sans);
+    background-color: #f4f4f2;
+    background-image:
+      linear-gradient(rgba(23, 23, 23, 0.045) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(23, 23, 23, 0.045) 1px, transparent 1px);
+    background-size: 32px 32px;
+    background-attachment: fixed;
+  }
+
+  /* Chinese page: sans-serif throughout */
+  html[lang="zh-CN"] body:not(#lab) h1,
+  html[lang="zh-CN"] body:not(#lab) h2,
+  html[lang="zh-CN"] body:not(#lab) h3,
+  html[lang="zh-CN"] body:not(#lab) h4,
+  html[lang="zh-CN"] body:not(#lab) .intro-text {
+    font-family: var(--lab-sans);
+    letter-spacing: 0;
+  }
+  html[lang="zh-CN"] body:not(#lab) .intro h2 { font-weight: 600; line-height: 1.25; }
+  html[lang="zh-CN"] body:not(#lab) .section-heading h3 { font-weight: 600; }
+
+  /* Mono meta labels */
+  html body:not(#lab) .eyebrow,
+  html body:not(#lab) .section-heading span,
+  html body:not(#lab) .note-date,
+  html body:not(#lab) .activity-date,
+  html body:not(#lab) .activity-type,
+  html body:not(#lab) .side-mark,
+  html body:not(#lab) .footer-mark,
+  html body:not(#lab) .project-kind,
+  html body:not(#lab) .lab-readout {
+    font-family: var(--lab-mono);
+  }
+  html body:not(#lab) .section-heading span::before { content: "["; color: #aaa; }
+  html body:not(#lab) .section-heading span::after { content: "]"; color: #aaa; }
+  html body:not(#lab) .eyebrow::before { content: "> "; color: var(--lab-blue); }
+
+  /* Content panel sits on a solid sheet above the grid */
+  html body:not(#lab) .content > .intro,
+  html body:not(#lab) .content > .section {
+    position: relative;
+  }
+  html body:not(#lab) .intro::after {
+    content: "x:0 y:0";
+    position: absolute;
+    right: 0;
+    top: 4px;
+    font: 10px var(--lab-mono);
+    color: #a5a5a1;
+  }
+
+  /* Crosshair markers on section rules */
+  html body:not(#lab) .content > .section::before {
+    content: "+";
+    position: absolute;
+    left: -5px;
+    top: -9px;
+    font: 12px var(--lab-mono);
+    color: var(--lab-blue);
+    opacity: 0.7;
+  }
+
+  /* Hover */
+  html body:not(#lab) .research-item,
+  html body:not(#lab) .note-item {
+    transition: background-color 180ms ease, padding-left 180ms ease;
+  }
+  html body:not(#lab) .research-item:hover,
+  html body:not(#lab) .note-item:hover {
+    background-color: rgba(49, 94, 140, 0.05);
+    padding-left: 14px;
+  }
+
+  /* Active nav indicator */
+  html body:not(#lab) .nav a { position: relative; padding-left: 14px; }
+  html body:not(#lab) .nav a::before {
+    content: "";
+    position: absolute;
+    left: 0;
+    top: 50%;
+    width: 6px;
+    height: 1px;
+    background: #bbb;
+    transition: width 160ms ease, background 160ms ease;
+  }
+  html body:not(#lab) .nav a.is-active { color: var(--lab-ink); font-weight: 600; }
+  html body:not(#lab) .nav a.is-active::before { width: 10px; background: var(--lab-blue); }
+
+  /* Scroll reveal */
+  .js-reveal .reveal { opacity: 0; transform: translateY(14px); transition: opacity 600ms ease, transform 600ms ease; }
+  .js-reveal .reveal.is-in { opacity: 1; transform: none; }
+  @media (prefers-reduced-motion: reduce) {
+    .js-reveal .reveal { opacity: 1; transform: none; transition: none; }
+    html { scroll-behavior: auto !important; }
+  }
+
+  /* Coordinate readout */
+  .lab-readout {
+    position: fixed;
+    right: 18px;
+    bottom: 16px;
+    display: flex;
+    gap: 12px;
+    padding: 5px 9px;
+    font-size: 10px;
+    color: #777;
+    background: rgba(244, 244, 242, 0.9);
+    border: 1px solid var(--lab-line);
+    z-index: 20;
+    pointer-events: none;
+  }
+  .lab-readout [data-lab-y] { color: var(--lab-blue); }
+  @media (max-width: 760px) {
+    .lab-readout { display: none; }
+    html body:not(#lab) .sidebar { min-width: 0; max-width: 100%; }
+    html body:not(#lab) .nav { flex-wrap: wrap; gap: 10px 18px; }
+  }
+</style>
+
+<script>
+  // Reveal
+  const targets = document.querySelectorAll(".content > .section, .content > .intro, .project-highlight");
+  if ("IntersectionObserver" in window) {
+    document.documentElement.classList.add("js-reveal");
+    targets.forEach((t) => t.classList.add("reveal"));
+    const io = new IntersectionObserver((entries) => {
+      entries.forEach((e) => { if (e.isIntersecting) { e.target.classList.add("is-in"); io.unobserve(e.target); } });
+    }, { rootMargin: "0px 0px -8% 0px" });
+    targets.forEach((t) => io.observe(t));
+  }
+
+  // Active nav + readout
+  const navLinks = Array.from(document.querySelectorAll<HTMLAnchorElement>(".nav a[href^='#']"));
+  const label = document.querySelector("[data-lab-section]");
+  const yOut = document.querySelector("[data-lab-y]");
+  const update = () => {
+    let current: HTMLAnchorElement | null = null;
+    for (const a of navLinks) {
+      const el = document.querySelector<HTMLElement>(a.getAttribute("href")!);
+      if (el && el.offsetParent !== null && el.getBoundingClientRect().top < innerHeight * 0.35) current = a;
+    }
+    navLinks.forEach((a) => a.classList.toggle("is-active", a === current));
+    if (label && current) label.textContent = "§ " + current.textContent!.trim().toUpperCase();
+    const max = document.documentElement.scrollHeight - innerHeight;
+    if (yOut) yOut.textContent = "Y " + String(Math.round(max > 0 ? (scrollY / max) * 100 : 0)).padStart(3, "0") + "%";
+  };
+  addEventListener("scroll", update, { passive: true });
+  update();
+</script>
