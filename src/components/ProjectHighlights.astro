@@ -4,98 +4,262 @@ const base = import.meta.env.BASE_URL.replace(/\/?$/, "/");
 const projects = zh
   ? [
       {
-        name: "箱见 · 食材识别工作台",
-        kind: "团队项目 · 已有在线入口",
-        description:
-          "围绕智能烤箱的食材识别，参与数据收集、识别网页与模型接入、使用反馈和协作。",
-        detail:
-          "我参与的工作包括食材数据收集、网页识别流程调整和项目协作。项目成果属于团队；当前入口用于了解和体验食材识别工作台。",
-        url: "https://bao333-prog.github.io/-/",
-        action: "打开工作台",
-      },
-      {
-        name: "Trace & Emergence Lab",
-        kind: "个人项目 · 开发中",
-        description:
-          "探索证据整理与群体动态模拟，关注局部信息如何影响集体决策。",
-        detail:
-          "项目正在推进中。这里先保留项目概览，后续补充可公开的成果与访问入口。",
-        url: null,
-        action: "",
-      },
-      {
         name: "Mascott · 个人数字分身",
         kind: "个人作品 · 已上线",
         description:
-          "基于本人审核的公开资料进行对话，结合表达规则、有限上下文和服务端用量控制。",
+          "基于本人审核的公开资料进行问答对话，在独立页面介绍我的研究兴趣与项目进展。",
         detail:
-          "使用 DeepSeek API 与 Supabase 服务端函数；资料先审核再使用。可以通过独立页面了解我的公开兴趣和项目。",
-        url: base + "zh/twin/",
-        action: "进入数字分身",
+          "围绕公开个人档案提供受控问答，仅使用经本人确认的资料，并配置表达边界、上下文长度限制与服务端配额控制。由我独立完成提示词边界设计、前后端联调与安全校验测试。技术栈包括 Astro、Cloudflare Workers、Supabase Edge Functions 与 DeepSeek API。",
+        links: [
+          { label: "点击进入", href: base + "zh/twin/", external: false },
+        ],
+        detailLinks: [
+          { label: "进入数字分身", href: base + "zh/twin/", external: false },
+        ],
+      },
+      {
+        name: "Trace & Emergence Lab",
+        kind: "个人项目 · 已上线",
+        description:
+          "基于 120 人隐蔽信息（Hidden Profile）场景的群体动态模拟与交互实验，观察信息集中度如何影响集体投票。",
+        detail:
+          "在公开基础分与分散私有线索并存的规则下，对比均等交流、向高信息量成员集中与局部圈层三种传播结构下的多数票偏移。由我独立完成实验协议建模、多随机种子轨迹核对与在线交互可视化页面制作。使用 Python 标准库编写模拟与校验脚本，前端采用原生 JavaScript 与 HTML5 Canvas 构建并部署于 GitHub Pages。",
+        links: [
+          {
+            label: "点击进入",
+            href: "https://mascotxts.github.io/Trace-Emergence-Lab/",
+            external: true,
+          },
+          {
+            label: "GitHub",
+            href: "https://github.com/MascoTxTs/Trace-Emergence-Lab",
+            external: true,
+          },
+        ],
+        detailLinks: [
+          {
+            label: "在线交互实验",
+            href: "https://mascotxts.github.io/Trace-Emergence-Lab/",
+            external: true,
+          },
+          {
+            label: "GitHub 仓库",
+            href: "https://github.com/MascoTxTs/Trace-Emergence-Lab",
+            external: true,
+          },
+        ],
+      },
+      {
+        name: "箱见 · 食材识别工作台",
+        kind: "团队项目 · 在线入口",
+        description:
+          "面向智能烤箱场景的食材图像识别在线工作台，支持图像上传、识别结果查看与使用反馈。",
+        detail:
+          "围绕智能烤箱的食材识别需求提供在线测试与结果核对界面，项目整体成果归属团队。我主要负责食材图像数据收集、网页识别流程与模型接入调整，以及测试反馈和团队协作。基于 Web 前端页面与视觉识别模型接口构建，在线入口部署于 GitHub Pages。",
+        links: [
+          {
+            label: "点击进入",
+            href: "https://bao333-prog.github.io/-/",
+            external: true,
+          },
+        ],
+        detailLinks: [
+          {
+            label: "打开识别工作台",
+            href: "https://bao333-prog.github.io/-/",
+            external: true,
+          },
+        ],
       },
     ]
   : [
       {
-        name: "Xiangjian · Food Recognition",
-        kind: "TEAM PROJECT · ONLINE",
-        description:
-          "Contributing to data collection, model integration, interface improvements and collaboration for a smart-oven food recognition project.",
-        detail:
-          "My contributions include collecting food images, refining the recognition workflow and project collaboration. The project is a team effort.",
-        url: "https://bao333-prog.github.io/-/",
-        action: "Open workbench",
-      },
-      {
-        name: "Trace & Emergence Lab",
-        kind: "PERSONAL PROJECT · IN DEVELOPMENT",
-        description:
-          "Exploring evidence organization and social dynamics simulation, with a focus on how local information shapes collective decisions.",
-        detail:
-          "Work is in progress. Public results and an access link will be added when available.",
-        url: null,
-        action: "",
-      },
-      {
         name: "Mascott · Digital Twin",
         kind: "PERSONAL PROJECT · ONLINE",
         description:
-          "A conversational twin using owner-approved public information, style guidance, bounded context and server-side quotas.",
+          "A conversational twin grounded in owner-approved public facts, introducing my research interests and projects on a dedicated page.",
         detail:
-          "Built with the DeepSeek API and Supabase Edge Functions. A separate page introduces my public interests and projects.",
-        url: base + "twin/",
-        action: "Meet the twin",
+          "Provides bounded Q&A strictly over approved public notes, with explicit response rules, context-window caps and server-side rate quotas. Independently built end-to-end, covering prompt boundary design, backend proxy integration and unit tests. Built with Astro, Cloudflare Workers, Supabase Edge Functions and the DeepSeek API.",
+        links: [{ label: "Visit", href: base + "twin/", external: false }],
+        detailLinks: [
+          { label: "Open digital twin", href: base + "twin/", external: false },
+        ],
+      },
+      {
+        name: "Trace & Emergence Lab",
+        kind: "PERSONAL PROJECT · ONLINE",
+        description:
+          "An interactive simulation of 120-agent Hidden Profile dynamics, examining how information concentration affects collective voting.",
+        detail:
+          "Compares majority-vote outcomes across uniform exchange, preferential concentration and local-cluster networks when private clues are dispersed across 120 agents. Independently designed and built, covering simulation protocol modeling, multi-seed trace verification and interactive visualization. Implemented with the Python standard library for simulation checks and vanilla JavaScript with HTML5 Canvas on GitHub Pages.",
+        links: [
+          {
+            label: "Visit",
+            href: "https://mascotxts.github.io/Trace-Emergence-Lab/",
+            external: true,
+          },
+          {
+            label: "GitHub",
+            href: "https://github.com/MascoTxTs/Trace-Emergence-Lab",
+            external: true,
+          },
+        ],
+        detailLinks: [
+          {
+            label: "Interactive simulation",
+            href: "https://mascotxts.github.io/Trace-Emergence-Lab/",
+            external: true,
+          },
+          {
+            label: "GitHub repository",
+            href: "https://github.com/MascoTxTs/Trace-Emergence-Lab",
+            external: true,
+          },
+        ],
+      },
+      {
+        name: "Xiangjian · Food Recognition",
+        kind: "TEAM PROJECT · ONLINE",
+        description:
+          "A web workbench for smart-oven food image recognition, supporting image upload, recognition inspection and usage feedback.",
+        detail:
+          "Provides an online interface for testing food recognition workflows in a smart-oven project, built as a shared team effort. My role focused on food image collection, web recognition workflow and model integration adjustments, testing feedback and collaboration. Built as a web frontend integrated with vision-model endpoints and hosted on GitHub Pages.",
+        links: [
+          {
+            label: "Visit",
+            href: "https://bao333-prog.github.io/-/",
+            external: true,
+          },
+        ],
+        detailLinks: [
+          {
+            label: "Open workbench",
+            href: "https://bao333-prog.github.io/-/",
+            external: true,
+          },
+        ],
       },
     ];
+
+const labelMore = zh ? "详情" : "Details";
+const labelLess = zh ? "收起" : "Less";
 ---
 
 <div class="project-highlights">
   {
-    projects.map((p, i) => (
-      <article class="project-highlight">
-        <div class="project-index">0{i + 1}</div>
+    projects.map((p, i) => {
+      const panelId = `project-panel-${zh ? "zh" : "en"}-${i}`;
+      return (
+        <article class="project-highlight" data-project-card>
+          <div class="project-index">0{i + 1}</div>
 
-        <div class="project-body">
-          <p class="project-kind">{p.kind}</p>
-          <h4>{p.name}</h4>
-          <p class="project-description">{p.description}</p>
+          <div class="project-body">
+            <p class="project-kind">{p.kind}</p>
+            <h4>{p.name}</h4>
+            <p class="project-description">{p.description}</p>
 
-          <details class="project-details">
-            <summary>{zh ? "展开项目说明" : "Project details"}</summary>
-            <p>{p.detail}</p>
-          </details>
+            <div class="project-bar">
+              <div class="project-links">
+                {p.links.map((link) => (
+                  <a
+                    class="project-open"
+                    href={link.href}
+                    target={link.external ? "_blank" : undefined}
+                    rel={link.external ? "noopener noreferrer" : undefined}
+                    data-project-link
+                  >
+                    {link.label} ↗
+                  </a>
+                ))}
+              </div>
 
-          {p.url && (
-            <div class="project-actions">
-              <a class="project-open" href={p.url}>
-                {p.action} ↗
-              </a>
+              <span class="project-sep" aria-hidden="true">·</span>
+
+              <button
+                type="button"
+                class="project-toggle"
+                aria-expanded="false"
+                aria-controls={panelId}
+                data-project-toggle
+                data-more={labelMore}
+                data-less={labelLess}
+              >
+                <span data-toggle-label>{labelMore}</span>
+                <span class="toggle-glyph" aria-hidden="true" data-toggle-glyph>+</span>
+              </button>
             </div>
-          )}
-        </div>
-      </article>
-    ))
+
+            <div class="project-panel" id={panelId} data-project-panel hidden>
+              <p class="project-detail-text">{p.detail}</p>
+              <div class="project-panel-links">
+                {p.detailLinks.map((link) => (
+                  <a
+                    class="project-open"
+                    href={link.href}
+                    target={link.external ? "_blank" : undefined}
+                    rel={link.external ? "noopener noreferrer" : undefined}
+                    data-project-link
+                  >
+                    {link.label} ↗
+                  </a>
+                ))}
+              </div>
+            </div>
+          </div>
+        </article>
+      );
+    })
   }
 </div>
+
+<script>
+  const cards = document.querySelectorAll<HTMLElement>("[data-project-card]");
+
+  cards.forEach((card) => {
+    const toggleBtn = card.querySelector<HTMLButtonElement>("[data-project-toggle]");
+    const panel = card.querySelector<HTMLElement>("[data-project-panel]");
+    const labelEl = card.querySelector<HTMLElement>("[data-toggle-label]");
+    const glyphEl = card.querySelector<HTMLElement>("[data-toggle-glyph]");
+    const links = card.querySelectorAll<HTMLAnchorElement>("[data-project-link]");
+
+    if (!toggleBtn || !panel) return;
+
+    const setExpanded = (open: boolean) => {
+      toggleBtn.setAttribute("aria-expanded", String(open));
+      panel.hidden = !open;
+      card.classList.toggle("is-open", open);
+      if (labelEl) {
+        labelEl.textContent = open
+          ? toggleBtn.dataset.less || "Less"
+          : toggleBtn.dataset.more || "Details";
+      }
+      if (glyphEl) {
+        glyphEl.textContent = open ? "−" : "+";
+      }
+    };
+
+    links.forEach((link) => {
+      link.addEventListener("click", (e) => {
+        e.stopPropagation();
+      });
+    });
+
+    toggleBtn.addEventListener("click", (e) => {
+      e.stopPropagation();
+      const isOpen = toggleBtn.getAttribute("aria-expanded") === "true";
+      setExpanded(!isOpen);
+    });
+
+    card.addEventListener("click", (e) => {
+      const target = e.target as HTMLElement | null;
+      if (target?.closest("a, button")) return;
+      const selection = window.getSelection();
+      if (selection && selection.toString().trim().length > 0) return;
+      const isOpen = toggleBtn.getAttribute("aria-expanded") === "true";
+      setExpanded(!isOpen);
+    });
+  });
+</script>
 
 <style>
   .project-highlights {
@@ -110,6 +274,7 @@ const projects = zh
     align-items: start;
     padding: 22px 8px;
     border-bottom: 1px solid var(--line, #dcdcd7);
+    cursor: pointer;
     transition:
       background-color 180ms ease,
       padding-left 180ms cubic-bezier(0.22, 1, 0.36, 1);
@@ -148,52 +313,59 @@ const projects = zh
     color: var(--ink, #161614);
   }
 
-  :global(html[lang="zh-CN"]) h4 {
-    font-family: var(--font-sans, sans-serif);
-    font-weight: 500;
-    font-size: 18px;
+  :global(html:lang(zh)) h4 {
+    font-family: var(--font-zh, var(--font-sans, sans-serif));
+    font-weight: 600;
+    font-size: 17px;
+    line-height: 1.42;
+    letter-spacing: 0.02em;
+  }
+
+  :global(html:lang(zh)) .project-index {
+    padding-top: 3px;
+  }
+
+  :global(html:lang(zh)) .project-kind {
+    letter-spacing: 0.04em;
+  }
+
+  :global(html:lang(zh)) .project-description,
+  :global(html:lang(zh)) .project-detail-text {
+    line-height: 1.82;
+    letter-spacing: 0.015em;
   }
 
   .project-description {
     margin: 7px 0 0;
-    max-width: 60ch;
+    max-width: 62ch;
     color: var(--ink-secondary, #52524e);
     font-size: 14.5px;
-    line-height: 1.8;
+    line-height: 1.78;
+    overflow-wrap: break-word;
   }
 
-  .project-details {
+  .project-bar {
     margin-top: 12px;
-    font-size: 13px;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px 12px;
   }
 
-  .project-details summary {
-    cursor: pointer;
-    color: var(--accent, #2c527a);
-    width: fit-content;
-    user-select: none;
-  }
-
-  .project-details p {
-    margin: 10px 0 0;
-    padding-left: 12px;
-    border-left: 2px solid var(--accent, #2c527a);
-    max-width: 58ch;
-    color: var(--ink-secondary, #52524e);
-    font-size: 13.5px;
-    line-height: 1.8;
-  }
-
-  .project-actions {
-    margin-top: 12px;
+  .project-links {
+    display: inline-flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px 16px;
   }
 
   .project-open {
     display: inline-block;
     color: var(--accent, #2c527a);
     font-size: 13px;
+    line-height: 1.5;
     text-decoration: underline;
-    text-decoration-color: rgba(44, 82, 122, 0.35);
+    text-decoration-color: rgba(44, 82, 122, 0.42);
     text-decoration-thickness: 1px;
     text-underline-offset: 4px;
   }
@@ -201,6 +373,69 @@ const projects = zh
   .project-open:hover {
     color: var(--accent-hover, #1e3b5a);
     text-decoration-color: var(--accent-hover, #1e3b5a);
+  }
+
+  .project-sep {
+    color: var(--line-strong, #c8c8c2);
+    font-family: var(--font-mono, ui-monospace, Consolas, monospace);
+    font-size: 12px;
+    user-select: none;
+  }
+
+  .project-toggle {
+    appearance: none;
+    background: none;
+    border: 0;
+    padding: 0;
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    font-family: inherit;
+    font-size: 13px;
+    line-height: 1.5;
+    color: var(--ink-muted, #82827c);
+    cursor: pointer;
+    user-select: none;
+    transition: color 160ms ease;
+  }
+
+  .project-toggle:hover,
+  .project-highlight.is-open .project-toggle {
+    color: var(--accent, #2c527a);
+  }
+
+  .toggle-glyph {
+    font-family: var(--font-mono, ui-monospace, Consolas, monospace);
+    font-size: 12px;
+    line-height: 1;
+  }
+
+  .project-panel {
+    margin-top: 14px;
+    padding-left: 14px;
+    border-left: 2px solid var(--accent, #2c527a);
+    cursor: auto;
+  }
+
+  .project-panel[hidden] {
+    display: none;
+  }
+
+  .project-detail-text {
+    margin: 0;
+    max-width: 60ch;
+    color: var(--ink-secondary, #52524e);
+    font-size: 13.5px;
+    line-height: 1.8;
+    overflow-wrap: break-word;
+  }
+
+  .project-panel-links {
+    margin-top: 10px;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px 16px;
   }
 
   @media (max-width: 600px) {

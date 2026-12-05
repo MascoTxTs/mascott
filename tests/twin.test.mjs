@@ -38,4 +38,5 @@ test('upstream failure is not retried or refunded',async()=>{
 });
 test('profile contains approved interests, no review sources',()=>{
  assert.ok(SYSTEM_PROMPT.includes('荒野大镖客2'));assert.ok(SYSTEM_PROMPT.includes('双学位'));assert.ok(!SYSTEM_PROMPT.includes('source_and_limits'));assert.ok(!SYSTEM_PROMPT.includes('PROFILE_REVIEW'));
+ assert.ok(SYSTEM_PROMPT.includes('https://mascotxts.github.io/Trace-Emergence-Lab/'));assert.ok(SYSTEM_PROMPT.includes('https://github.com/MascoTxTs/Trace-Emergence-Lab'));assert.ok(!SYSTEM_PROMPT.includes('（开发中）'));
 });
