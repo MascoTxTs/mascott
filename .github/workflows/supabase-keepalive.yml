@@ -1,0 +1,38 @@
+name: Supabase Keepalive
+
+on:
+  schedule:
+    # Run every 3 days at 03:00 UTC (11:00 Asia/Shanghai) to prevent 7-day free-tier pause
+    - cron: "0 3 */3 * *"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  keepalive:
+    name: Ping Supabase REST
+    runs-on: ubuntu-latest
+    steps:
+      - name: Send lightweight GET request to Supabase REST
+        env:
+          SUPABASE_URL: ${{ secrets.PUBLIC_SUPABASE_URL }}
+          SUPABASE_KEY: ${{ secrets.PUBLIC_SUPABASE_PUBLISHABLE_KEY }}
+        run: |
+          set -euo pipefail
+          if [ -z "$SUPABASE_URL" ] || [ -z "$SUPABASE_KEY" ]; then
+            echo "Missing PUBLIC_SUPABASE_URL or PUBLIC_SUPABASE_PUBLISHABLE_KEY secret." >&2
+            exit 1
+          fi
+          BASE_URL="${SUPABASE_URL%/}"
+          STATUS=$(curl --silent --show-error --max-time 20 \
+            -o /tmp/keepalive_body.txt \
+            -w "%{http_code}" \
+            -H "apikey: ${SUPABASE_KEY}" \
+            -H "Authorization: Bearer ${SUPABASE_KEY}" \
+            "${BASE_URL}/rest/v1/feedback?select=id&limit=1")
+          echo "Supabase keepalive HTTP status: ${STATUS}"
+          if [ "$STATUS" -ne 200 ]; then
+            cat /tmp/keepalive_body.txt >&2
+            exit 1
+          fi
