@@ -15,6 +15,18 @@ const topics = zh
     <meta name="viewport" content="width=device-width" />
     <title>{zh ? "数字分身" : "Digital twin"} — Mascott</title>
     <link rel="icon" href={`${base}cat.svg`} />
+    {zh && (
+      <>
+        <link rel="preconnect" href="https://fonts.googleapis.com" />
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+        <link
+          rel="stylesheet"
+          href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;500;600&display=swap"
+          media="print"
+          onload="this.media='all'"
+        />
+      </>
+    )}
   </head>
   <body>
     <main class="subpage-wrap" data-zh={String(zh)}>
@@ -119,19 +131,40 @@ const topics = zh
       }
       const errors: Record<string, string[]> = {
         quota: [
-          "今日或本月额度已用完，请稍后再来。",
-          "Daily or monthly quota reached. Please come back later.",
+          "今日或本月对话额度已用完，请明天或稍后再来。",
+          "Daily or monthly quota reached. Please come back tomorrow or later.",
         ],
         cooldown: [
-          "请间隔 10 秒后再发送。",
-          "Please wait 10 seconds before sending again.",
+          "发送太快啦，请间隔 10 秒后再试。",
+          "Please wait 10 seconds before sending another question.",
         ],
-        disabled: ["分身暂时休息中。", "The twin is currently paused."],
+        disabled: [
+          "分身暂时休息中，请稍后再试。",
+          "The twin is currently paused. Please try again later.",
+        ],
         invalid: [
-          "请输入不超过 300 字符的问题。",
-          "Please enter a question of up to 300 characters.",
+          "请输入 1–300 字符以内的有效问题。",
+          "Please enter a valid question of up to 300 characters.",
+        ],
+        origin: [
+          "当前访问来源未获授权，请从官方主页入口打开本页面。",
+          "This origin is not authorized. Please open this page from the official site.",
+        ],
+        timeout: [
+          "等待模型回复超时（超过 35 秒），你的输入已保留，请稍后重试。",
+          "Request timed out (over 35s). Your input is preserved; please try again shortly.",
+        ],
+        network: [
+          "网络连接失败，可能受当前网络环境限制。你的输入已保留，请检查网络或切换网络后重试。",
+          "Network connection failed. Your input is preserved; please check your connection and try again.",
+        ],
+        upstream: [
+          "模型服务暂时繁忙或返回异常，你的输入已保留，请稍后重试（已发起的请求可能仍计入额度）。",
+          "The model service is temporarily busy or returned an error. Your input is preserved; please retry later (attempted requests may still count toward quota).",
         ],
       };
+      const DEFAULT_TWIN_ENDPOINT = "https://mascott-twin-proxy.mascotxt.workers.dev/twin";
+      const DEFAULT_SUPABASE_ANON_KEY = "sb_publishable_HHKkgMx6GBTbL8tsBHMGKg_2p7Y-i80";
       async function send(text: string) {
         text = text.trim();
         if (busy || !text) return;
@@ -143,15 +176,33 @@ const topics = zh
         document.querySelectorAll<HTMLButtonElement>("button").forEach((b) => (b.disabled = true));
         status.textContent = zh ? "正在回复……" : "Thinking…";
         try {
-          const root = import.meta.env.PUBLIC_SUPABASE_URL?.replace(/\/$/, "");
-          if (!root) throw Error("unavailable");
-          const response = await fetch(root + "/functions/v1/twin", {
-            method: "POST",
-            headers: { "Content-Type": "application/json" },
-            body: JSON.stringify({ visitorId, question: text, history }),
-            signal: AbortSignal.timeout(35000),
-          });
-          const data = await response.json();
+          const endpoint =
+            import.meta.env.PUBLIC_TWIN_PROXY_URL?.trim() || DEFAULT_TWIN_ENDPOINT;
+          const publishableKey =
+            import.meta.env.PUBLIC_SUPABASE_PUBLISHABLE_KEY?.trim() ||
+            DEFAULT_SUPABASE_ANON_KEY;
+          const headers: Record<string, string> = {
+            "Content-Type": "application/json",
+            apikey: publishableKey,
+          };
+          let response: Response;
+          try {
+            response = await fetch(endpoint, {
+              method: "POST",
+              headers,
+              body: JSON.stringify({ visitorId, question: text, history }),
+              signal: AbortSignal.timeout(35000),
+            });
+          } catch (err) {
+            if (
+              err instanceof DOMException &&
+              (err.name === "TimeoutError" || err.name === "AbortError")
+            ) {
+              throw Error("timeout");
+            }
+            throw Error("network");
+          }
+          const data = await response.json().catch(() => ({}));
           if (!response.ok) throw Error(data.code || "unavailable");
           if (typeof data.answer !== "string") throw Error("unavailable");
           log.querySelector(".welcome")?.remove();

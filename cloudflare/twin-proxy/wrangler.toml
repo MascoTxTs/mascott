@@ -1,0 +1,7 @@
+name = "mascott-twin-proxy"
+main = "worker.js"
+compatibility_date = "2026-11-01"
+
+[vars]
+UPSTREAM_URL = "https://tgyjdfssmpyopqlgnmky.supabase.co/functions/v1/twin"
+UPSTREAM_ORIGIN = "https://mascotxts.github.io"
